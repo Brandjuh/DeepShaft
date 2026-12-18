@@ -1,0 +1,19 @@
+BeltHeight	1.0.1	2026-12-18	Height controls and route warnings now appear in English.
+BeltHeight	1.0.0	2026-12-18	First public release. Build belts at a fixed world height or relative to the terrain. Use H to switch modes and Home to restore automatic placement.
+BuildGrid	1.0.1	2026-12-18	Grid labels and toggle messages now appear in English.
+BuildGrid	1.0.0	2026-12-18	First public release. F11 toggles a visible 0.471 m world grid and snaps supported placements to it.
+ElevatorBelt	1.0.1	2026-12-18	Translated the conveyor compatibility error into English. Belt placement is unchanged.
+ElevatorBelt	1.0.0	2026-12-18	First public release. New conveyor connections line up with the upper outlet of a Bucket Elevator. Existing belts stay in place.
+ManualRockBolts	1.1.2	2026-12-18	Rock Drill hints, bolt costs and removal messages now appear in English.
+ManualRockBolts	1.1.1	2026-12-18	First public release. Use Z to select rock bolts. Install or remove bolts on walls and ceilings with compressed air. Installation costs $20 and removal refunds $20.
+NpcRefuel	1.0.1	2026-12-18	Translated fuel service messages and the low balance warning into English.
+NpcRefuel	1.0.0	2026-12-18	First public release. Eligible NPC vehicles request fuel at 12% or less. The service uses your fuel tank when nearby and charges normal prices.
+RoadheaderOperator	0.11.1	2026-12-18	Operator alerts, rail warnings and levelling controls now appear in English.
+RoadheaderOperator	0.11.0	2026-12-18	First public release. Includes NPC drilling, automatic rail extension, Rescue pauses, expanded crews and terrain levelling. Edge steering is experimental. Money Trainer is a separate download.
+StatusLights	1.0.1	2026-12-18	First public release. Signal towers show activity, blockages and power loss on machines, belts and Bucket Elevators.
+TrainDriver	1.0.0	2026-12-18	First public release. Automatic shuttles show an NPC driver when the cab is empty. The game still handles driving, loading and unloading.
+TrainRoutes	1.0.1	2026-12-18	The train overview, route warnings and save messages now appear in English.
+TrainRoutes	1.0.0	2026-12-18	First public release. Shift + F6 assigns a loading point and Dump Station to each train. Choices are saved per world, with automatic fallback for unreachable targets.
+MoneyTrainer	1.0.0	2026-12-18	First public release as a standalone mod. F10 adds or subtracts $1M, $10M or a custom amount. The balance cannot drop below zero.
+Workbench	1.0.2	2026-12-18	The crafting toggle now reads NO MATERIALS and shows ON or OFF.
+Workbench	1.0.1	2026-12-18	First public release. Craft without ingredients while keeping normal time and power requirements. Closing the Workbench resets the option.

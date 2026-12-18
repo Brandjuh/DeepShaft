@@ -13,10 +13,14 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 [assembly:System.Reflection.AssemblyCompany("BrandjuhNL")]
-[assembly:System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
 namespace BrandjuhNL {
+class ReleaseNote {
+    public string Number,Date,Summary;
+}
 class Mod {
     public string Id,Version,Title,Info,Sha;
+    public List<ReleaseNote> History=new List<ReleaseNote>();
     public string FileName { get {return "BrandjuhNL."+Id+".dll";} }
 }
 class Library {
@@ -47,6 +51,27 @@ class Library {
         }
         if(rows.Count==0) throw new IOException("Empty catalog.");
         Mods=rows;
+    }
+    public void ReadChanges(string text){
+        var records=Mods.ToDictionary(m=>m.Id,m=>new List<ReleaseNote>());
+        foreach(string line in text.TrimStart('\uFEFF').Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)){
+            var r=line.Split('\t');
+            Version number;
+            DateTime date;
+            if(r.Length!=4 || !records.ContainsKey(r[0]) || !Version.TryParse(r[1],out number)
+                || !DateTime.TryParseExact(r[2],"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None,out date) || String.IsNullOrWhiteSpace(r[3]))
+                throw new IOException("Invalid changelog entry.");
+            var entries=records[r[0]];
+            if(entries.Any(n=>new Version(n.Number).Equals(number)))throw new IOException("Duplicate changelog version.");
+            entries.Add(new ReleaseNote{Number=r[1],Date=r[2],Summary=r[3]});
+        }
+        foreach(var m in Mods){
+            var notes=records[m.Id];
+            notes.Sort((a,b)=>new Version(b.Number).CompareTo(new Version(a.Number)));
+            if(notes.Count==0 || notes[0].Number!=m.Version)throw new IOException("Changelog out of date for "+m.Title);
+        }
+        foreach(var m in Mods)m.History=records[m.Id];
     }
     static void CheckDir(string path){
         if(Directory.Exists(path) && (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)
@@ -131,7 +156,8 @@ class Manager : Form {
     Library lib=new Library();
     Label folder=new Label(),status=new Label(),details=new Label();
     ListView list=new ListView();
-    Button install,toggle,remove,loader;
+    Button install,toggle,remove,loader,history;
+    Label latest=new Label();
     bool valid;
     string config=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrandjuhNL","DeepShaftManager","folder.txt");
     Mod Selected {get{return list.SelectedItems.Count==1?(Mod)list.SelectedItems[0].Tag:null;}}
@@ -167,7 +193,11 @@ class Manager : Form {
         list.Columns.Add("MOD",265);list.Columns.Add("VERSION",120);list.Columns.Add("STATE",160);list.Columns.Add("PACKAGE",225);
         list.SmallImageList=new ImageList{ImageSize=new Size(1,25)};
         list.SelectedIndexChanged+=delegate{Actions();};
-        Put(details,24,493,797,60,"");
+        Put(details,24,483,803,42,"");
+        Put(latest,24,529,803,24,"").ForeColor=orange;
+        latest.AutoEllipsis=true;
+        latest.UseMnemonic=false;
+        history=ButtonAt("Changelog",659,558,168,delegate{ShowHistory(this,Selected);});
         install=ButtonAt("Install",24,558,146,delegate{Change(install.Text);});
         install.BackColor=orange;install.ForeColor=Color.Black;
         toggle=ButtonAt("Disable",182,558,146,delegate{Change(toggle.Text);});
@@ -202,7 +232,9 @@ class Manager : Form {
         loader.Enabled=valid&&!lib.Loaded;
         loader.Text=valid&&lib.Loaded?"BepInEx detected":"Install BepInEx";
         var m=Selected;
-        details.Text=m==null?"Select a mod to view its controls and installation options.":m.Info;
+        details.Text=m==null?"Select a mod to see its controls, recent changes and installation options.":m.Info;
+        history.Enabled=m!=null && m.History.Count>0;
+        latest.Text=m==null?"":history.Enabled?"Latest   /   v"+m.Version+"   "+m.History[0].Summary:"Changelog unavailable. Try Refresh.";
         string s=valid&&m!=null?lib.State(m):"";
         bool present=s=="Enabled"||s=="Disabled";
         install.Text=present?"Update":"Install";
@@ -210,12 +242,50 @@ class Manager : Form {
         toggle.Enabled=remove.Enabled=present;
         install.Enabled=valid&&lib.Loaded&&(s=="Not installed" || (present&&!lib.Current(m)));
     }
+    internal static void ShowHistory(Form owner,Mod m){
+        if(m==null || m.History.Count==0)return;
+        using(var dialog=new Form())
+        using(var heading=new Font("Segoe UI",15,FontStyle.Bold))
+        using(var version=new Font("Segoe UI",11,FontStyle.Bold))
+        using(var body=new Font("Segoe UI",10)){
+            dialog.Text=m.Title+"  /  Changelog";
+            dialog.StartPosition=FormStartPosition.CenterParent;
+            dialog.BackColor=owner.BackColor;dialog.ForeColor=owner.ForeColor;
+            dialog.Font=body;dialog.AutoScaleMode=AutoScaleMode.Dpi;
+            dialog.ClientSize=new Size(650,425);dialog.MinimumSize=new Size(500,340);
+            dialog.Padding=new Padding(22);
+            var title=new Label{Text=m.Title,UseMnemonic=false,Font=heading,Dock=DockStyle.Top,Height=46};
+            var close=new Button{Text="Close",DialogResult=DialogResult.Cancel,FlatStyle=FlatStyle.Flat,
+                Dock=DockStyle.Right,Width=110,BackColor=Color.FromArgb(53,66,79)};
+            var footer=new Panel{Dock=DockStyle.Bottom,Height=50,Padding=new Padding(0,14,0,0)};
+            footer.Controls.Add(close);dialog.CancelButton=close;
+            var log=new RichTextBox{ReadOnly=true,DetectUrls=false,BorderStyle=BorderStyle.None,
+                BackColor=owner.BackColor,ForeColor=owner.ForeColor,Dock=DockStyle.Fill,ScrollBars=RichTextBoxScrollBars.Vertical};
+            dialog.Controls.Add(log);dialog.Controls.Add(footer);dialog.Controls.Add(title);
+            foreach(var entry in m.History){
+                log.SelectionFont=version;log.SelectionColor=Color.FromArgb(255,172,78);
+                log.AppendText("v"+entry.Number+"     /     "+entry.Date+(entry==m.History[0]?"     LATEST":"")+"\n");
+                log.SelectionFont=body;log.SelectionColor=owner.ForeColor;
+                log.AppendText(entry.Summary+"\n\n");
+            }
+            log.Select(0,0);log.ScrollToCaret();
+            dialog.ShowDialog(owner);
+        }
+    }
     async void Reload(){
+        var selected=Selected;
         Enabled=false;status.Text="Checking GitHub...";
         try{
             byte[] data=await Task.Run(()=>Library.Fetch(Library.Base+"catalog.tsv"));
-            lib.Parse(Encoding.UTF8.GetString(data));ShowMods(null);
-            status.Text=lib.Mods.Count+" mods available   /   Close the game before making changes.";
+            lib.Parse(Encoding.UTF8.GetString(data));
+            try{
+                var notes=await Task.Run(()=>Library.Fetch(Library.Base+"changes.tsv"));
+                lib.ReadChanges(Encoding.UTF8.GetString(notes));
+                status.Text=lib.Mods.Count+" mods available   /   Close the game before making changes.";
+            }catch(Exception){
+                status.Text="Changelogs unavailable. You can still manage mods. Try Refresh later.";
+            }
+            ShowMods(selected==null?null:lib.Mods.Find(m=>m.Id==selected.Id));
         }catch(Exception e){Error(e);}
         finally{Enabled=true;}
     }

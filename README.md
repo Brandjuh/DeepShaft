@@ -13,6 +13,12 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 
 Use **Refresh** to check the online catalog, select a mod marked **Different version** and click **Update**. **Disable** keeps the file. **Remove** moves it to a backup outside the plugins folder. Updating preserves the enabled or disabled state.
 
+## What's changed in each mod?
+
+Select a mod to see its latest change below the description. Click **Changelog** to see all public versions, newest first. You can read the notes before selecting a game folder or installing anything. Press **Esc** to close the history.
+
+The [changelogs](changes.tsv) start with each mod's first public release. The version numbers belong to individual mods. If you have an older manager, download version 1.1.0 or later once. After that, **Refresh** loads new entries from GitHub.
+
 ## English controls
 
 All eleven mods use English for their own interface and alerts. Names and messages supplied by the game follow its language settings.
