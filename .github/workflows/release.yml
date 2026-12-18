@@ -14,7 +14,7 @@ jobs:
         shell: powershell
         run: |
           .\Catalog.ps1
-          git diff --exit-code -- catalog.tsv
+          git diff --exit-code -- catalog.tsv versions.tsv
           if ($LASTEXITCODE) {throw 'Regenerate catalog.tsv before tagging'}
           .\Build.ps1
       - name: Publish Windows ZIP and checksum

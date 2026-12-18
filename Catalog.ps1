@@ -7,4 +7,14 @@ $lines = foreach ($line in Get-Content mods.tsv) {
     $sha = (Get-FileHash "packages/BrandjuhNL.$id.dll" -Algorithm SHA256).Hash
     $line + [char]9 + $sha
 }
+$history = @(Get-Content versions.tsv)
+foreach ($line in $lines) {
+    $id,$version,$title,$details,$sha = $line.Split([char]9)
+    $key = "$id`t$version`t"
+    $record = $key + $sha
+    if ($history -ccontains $record) {continue}
+    if ($history | Where-Object { $_.StartsWith($key) }) {throw "Bump the version before replacing $id $version"}
+    $history += $record
+}
+[IO.File]::WriteAllLines("$PSScriptRoot/versions.tsv",[string[]]$history,[Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllLines("$PSScriptRoot/catalog.tsv",[string[]]$lines,[Text.UTF8Encoding]::new($false))

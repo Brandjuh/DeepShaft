@@ -5,7 +5,51 @@ using System.Diagnostics;
 using System.Reflection;
 namespace BrandjuhNL {
 class Tests {
-    static void Check(bool ok){if(!ok)throw new Exception("Test failure");}
+    static void CheckBatch(Library l,bool live){
+        var history=live?System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"versions.tsv")):File.ReadAllText("versions.tsv");
+        var catalog=new ModUpdates(l,history);
+        foreach(var m in l.Mods)foreach(var entry in m.History)
+            Check(history.Contains(m.Id+"\t"+entry.Number+"\t"));
+        var fixture=new Library{Root=l.Root};
+        byte[] old={12,34},fresh={56,78};
+        string records="";
+        foreach(string id in new[]{"Enabled","Disabled","Edited","Absent","Current","Newer","Conflict"}){
+            var m=new Mod{Id=id,Title=id,Version="1.10.0",Sha=Library.Hash(fresh)};
+            fixture.Mods.Add(m);
+            records+=id+"\t1.10.0\t"+m.Sha+"\n"+id+"\t"+(id=="Newer"?"2.0.0":"1.9.0")+"\t"+Library.Hash(old)+"\n";
+            if(id=="Absent")continue;
+            if(id=="Conflict")File.WriteAllBytes(fixture.On(m)+".disabled",old);
+            File.WriteAllBytes(fixture.On(m)+(id=="Disabled"?".disabled":""),id=="Edited"?new byte[]{7}:id=="Current"?fresh:old);
+        }
+        var batch=new ModUpdates(fixture,records);
+        string sub=Directory.CreateDirectory(Path.Combine(l.Plugins,"nested")).FullName;
+        var off=fixture.Mods[1];
+        var nested=Path.Combine(sub,off.FileName+".disabled");
+        File.Move(fixture.On(off)+".disabled",nested);
+        batch.Scan();Check(batch.Pending.Count==2 && batch.Skipped.Count==4);
+        var first=fixture.Mods[0];var second=fixture.Mods[1];
+        Reject(()=>batch.Apply(m=>m==first?fresh:old,()=>{},null));
+        Check(!fixture.Current(first) && !fixture.Current(second));
+        int calls=0;
+        Reject(()=>batch.Apply(m=>fresh,()=>{if(++calls==3)throw new IOException("Game opened");},null));
+        Check(calls==3 && !fixture.Current(first) && !fixture.Current(second));
+        File.WriteAllText(fixture.On(first),"modified");
+        Reject(()=>batch.Apply(m=>fresh,()=>{},null));
+        Check(File.ReadAllText(fixture.On(first))=="modified");
+        File.WriteAllBytes(fixture.On(first),old);
+        batch.Apply(m=>fresh,()=>{},null);
+        batch.Scan();
+        Check(batch.Pending.Count==0 && batch.Skipped.Count==4);
+        Check(fixture.Current(first) && fixture.Current(second));
+        Check(fixture.State(first)=="Enabled" && fixture.State(second)=="Disabled");
+        Check(File.Exists(nested));
+        Check(File.ReadAllBytes(fixture.On(fixture.Mods[2]))[0]==7);
+        Check(fixture.State(fixture.Mods[3])=="Not installed");
+        Check(!fixture.Current(fixture.Mods[5]) && fixture.State(fixture.Mods[6])=="Conflict");
+        Check(Directory.GetFiles(Path.Combine(l.Root,"BrandjuhNL-Backups")).Length==l.Mods.Count*2+2);
+        Console.WriteLine("Passed update batch, disabled state, skips, file changes and rollback.");
+    }
+    static void Check(bool ok,[System.Runtime.CompilerServices.CallerLineNumber] int line=0){if(!ok)throw new Exception("Test failure on line "+line);}
     static void Reject(Action a){try{a();}catch(IOException){return;}throw new Exception("Unexpected success");}
     static void Invalid(Action a){try{a();}catch(InvalidDataException){return;}throw new Exception("Accepted invalid update");}
     static void TestUpdate(string dir,bool classic){
@@ -96,6 +140,7 @@ class Tests {
             }
             Check(File.ReadAllText(other)=="unchanged");
             Check(Directory.GetFiles(Path.Combine(dir,"BrandjuhNL-Backups")).Length==l.Mods.Count*2);
+            CheckBatch(l,live);
             Console.WriteLine("Passed loader, validation, backups and complete lifecycle for "+l.Mods.Count+" mods.");
         }finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
     }

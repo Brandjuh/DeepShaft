@@ -17,29 +17,59 @@ public class Manager:Form {
  Label status=new Label();
  Button save;
  Button history;
+ Button updateAll,skipped;
+ ModUpdates updates;
+ int checkId;
  Label latest;
  Library library=new Library();
  BrandjuhNL.Mod SelectedMod(){
   var row=list.SelectedItem as Mod;
   if(row==null)return null;
-  return library.Mods.Find(m=>String.Equals(row.file,Path.Combine(folder,m.FileName)+(row.on?"":suffix),StringComparison.OrdinalIgnoreCase));
+  return library.Mods.Find(m=>String.Equals(Path.GetFileName(row.file),m.FileName+(row.on?"":suffix),StringComparison.OrdinalIgnoreCase));
  }
  void UpdateHistory(){
   var m=SelectedMod();
   history.Enabled=m!=null && m.History.Count!=0;
   latest.Text=list.SelectedIndex<0?"Select a mod to see its latest change.":history.Enabled?
    "Latest   /   v"+m.Version+"   "+m.History[0].Summary:"No public changelog for this file.";
+  if(m!=null && updates!=null && updates.CanUpdate(m))latest.Text=updates.Labels[m]+"  /  "+latest.Text;
+ }
+ void ScanUpdates(){
+  ModUpdates.ResetButtons(updateAll,skipped,true);
+  if(updates==null)return;
+  try{
+   updates.Scan();updates.Buttons(updateAll,skipped,true);UpdateHistory();
+  }catch(Exception e){status.Text=e.Message;}
+ }
+ async void UpdateMods(){
+  if(updates==null)return;
+  status.Text=await updates.Run(this,status,true);
+  ScanUpdates();
  }
  async void RefreshHistory(){
+  int request=++checkId;
+  updates=null;
+  ModUpdates.ResetButtons(updateAll,skipped,true);
+  updateAll.Text="Controleren...";
   try{
    var updated=await System.Threading.Tasks.Task.Run(()=>{
-    var data=new Library();
+    var data=new Library{Root=root};
     data.Parse(System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"catalog.tsv")));
-    data.ReadChanges(System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"changes.tsv")));
+    try{data.ReadChanges(System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"changes.tsv")));}catch(Exception){}
     return data;
    });
-   if(!IsDisposed){library=updated;UpdateHistory();}
-  }catch(Exception){ /* Keep the bundled history available offline. */ }
+   var scan=await System.Threading.Tasks.Task.Run(()=>ModUpdates.Load(updated));
+   if(!IsDisposed && request==checkId){
+    foreach(var item in updated.Mods.Where(m=>m.History.Count==0)){
+     var old=library.Mods.Find(m=>m.Id==item.Id && m.Version==item.Version);
+     if(old!=null)item.History=old.History;
+    }
+    library=updated;
+    updates=scan;ScanUpdates();
+   }
+  }catch(Exception){
+   if(!IsDisposed && request==checkId)updateAll.Text="Controle mislukt";
+  }
  }
  class Mod {
   public string file;
@@ -108,7 +138,11 @@ public class Manager:Form {
   new Updater(this,update,true,delegate{
    return Enumerable.Range(0,list.Items.Count).Any(i=>list.GetItemChecked(i)!=((Mod)list.Items[i]).on);
   });
-  Caption("Vink de mods aan die bij de volgende start geladen moeten worden.",64,10,Color.WhiteSmoke);
+  Caption("Vink de gewenste mods aan.",68,10,Color.WhiteSmoke).Width=251;
+  updateAll=ActionButton("Alles bijwerken",283,192,UpdateMods);
+  skipped=ActionButton("Overgeslagen",485,191,delegate{if(updates!=null)updates.Report(this);});
+  updateAll.Top=skipped.Top=58;
+  ModUpdates.ResetButtons(updateAll,skipped,true);
   list.SetBounds(24,105,652,230);list.CheckOnClick=false;list.IntegralHeight=false;list.HorizontalScrollbar=true;
   list.BackColor=Color.FromArgb(34,44,55);list.ForeColor=Color.White;list.BorderStyle=BorderStyle.None;list.Font=new Font("Segoe UI",12);
   Controls.Add(list);
@@ -143,7 +177,7 @@ public class Manager:Form {
   try{
    var mods=list.Items.Cast<Mod>().ToList();
    Apply(mods,Enumerable.Range(0,mods.Count).Select(i=>list.GetItemChecked(i)).ToArray());
-   Reload("Opgeslagen. ");
+   Reload("Opgeslagen. ");ScanUpdates();
   }catch(Exception ex){MessageBox.Show(ex.Message,Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
  }
  [STAThread] public static int Main(string[] args){

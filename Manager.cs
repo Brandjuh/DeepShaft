@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 [assembly:System.Reflection.AssemblyCompany("BrandjuhNL")]
-[assembly:System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.3.0.0")]
 namespace BrandjuhNL {
 class ReleaseNote {
     public string Number,Date,Summary;
@@ -113,11 +113,27 @@ class Library {
             throw;
         }
     }
-    public string On(Mod m){return Path.Combine(Plugins,m.FileName);}
+    public static IEnumerable<string> PluginFiles(string folder){
+        if(!Directory.Exists(folder) || (File.GetAttributes(folder)&FileAttributes.ReparsePoint)!=0)yield break;
+        foreach(string file in Directory.GetFiles(folder)){
+            if(file.EndsWith(".dll",StringComparison.OrdinalIgnoreCase) || file.EndsWith(".dll.disabled",StringComparison.OrdinalIgnoreCase))yield return file;
+        }
+        foreach(var child in Directory.GetDirectories(folder))
+            foreach(var file in PluginFiles(child))yield return file;
+    }
+    IEnumerable<string> Copies(Mod m){
+        return PluginFiles(Plugins).Where(p=>String.Equals(Path.GetFileName(p),m.FileName,StringComparison.OrdinalIgnoreCase)
+            || String.Equals(Path.GetFileName(p),m.FileName+".disabled",StringComparison.OrdinalIgnoreCase));
+    }
+    public string On(Mod m){
+        var existing=Copies(m).FirstOrDefault();
+        return Path.Combine(existing==null?Plugins:Path.GetDirectoryName(existing),m.FileName);
+    }
     public string State(Mod m){
-        string p=On(m);
-        if(File.Exists(p)&&File.Exists(p+".disabled"))return "Conflict";
-        return File.Exists(p)?"Enabled":File.Exists(p+".disabled")?"Disabled":"Not installed";
+        var files=Copies(m).Take(2).ToArray();
+        if(files.Length>1)return "Conflict";
+        if(files.Length==0)return "Not installed";
+        return files[0].EndsWith(".disabled",StringComparison.OrdinalIgnoreCase)?"Disabled":"Enabled";
     }
     public bool Current(Mod m){
         string p=On(m);
@@ -157,6 +173,8 @@ class Manager : Form {
     Label folder=new Label(),status=new Label(),details=new Label();
     ListView list=new ListView();
     Button install,toggle,remove,loader,history;
+    Button updateAll,skipped;
+    ModUpdates updates;
     Label latest=new Label();
     bool valid;
     string config=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrandjuhNL","DeepShaftManager","folder.txt");
@@ -187,7 +205,10 @@ class Manager : Form {
             }
         });
         loader=ButtonAt("Install BepInEx",244,97,205,delegate{Change("Loader");});
-        var update=ButtonAt("Check manager",554,97,273,delegate{});
+        updateAll=ButtonAt("Update all",461,97,144,delegate{UpdateMods(null);});
+        skipped=ButtonAt("Skipped",498,558,149,delegate{if(updates!=null)updates.Report(this);});
+        ModUpdates.ResetButtons(updateAll,skipped,false);
+        var update=ButtonAt("Check manager",615,97,212,delegate{});
         new Updater(this,update,false,null);
         Put(list,24,151,803,327,"");
         list.View=View.Details;list.FullRowSelect=true;list.MultiSelect=false;list.HideSelection=false;
@@ -200,7 +221,7 @@ class Manager : Form {
         latest.AutoEllipsis=true;
         latest.UseMnemonic=false;
         history=ButtonAt("Changelog",659,558,168,delegate{ShowHistory(this,Selected);});
-        install=ButtonAt("Install",24,558,146,delegate{Change(install.Text);});
+        install=ButtonAt("Install",24,558,146,delegate{if(install.Text=="Update")UpdateMods(Selected);else Change("Install");});
         install.BackColor=orange;install.ForeColor=Color.Black;
         toggle=ButtonAt("Disable",182,558,146,delegate{Change(toggle.Text);});
         remove=ButtonAt("Remove",340,558,146,delegate{Change("Remove");});
@@ -219,13 +240,21 @@ class Manager : Form {
     }
     void Error(Exception e){status.Text=e.Message;}
     void ShowMods(Mod focus){
+        ModUpdates.ResetButtons(updateAll,skipped,false);
+        if(valid && updates!=null){
+            updates.Scan();
+            updates.Buttons(updateAll,skipped,false);
+        }
         list.Items.Clear();
         foreach(var m in lib.Mods){
             string state=valid?lib.State(m):"Select game";
             bool present=state=="Enabled"||state=="Disabled";
-            var row=new ListViewItem(new[]{m.Title,m.Version,state,present?(lib.Current(m)?"Current":"Different version"):"-"});
+            string package;
+            if(updates==null || !updates.Labels.TryGetValue(m,out package))package=present?"Not checked":"-";
+            var row=new ListViewItem(new[]{m.Title,m.Version,state,package});
             row.Tag=m;list.Items.Add(row);
             if(state=="Enabled")row.ForeColor=Color.LightGreen;
+            if(updates!=null && updates.CanUpdate(m))row.ForeColor=orange;
             if(m==focus){row.Selected=true;row.EnsureVisible();}
         }
         Actions();
@@ -242,7 +271,13 @@ class Manager : Form {
         install.Text=present?"Update":"Install";
         toggle.Text=s=="Disabled"?"Enable":"Disable";
         toggle.Enabled=remove.Enabled=present;
-        install.Enabled=valid&&lib.Loaded&&(s=="Not installed" || (present&&!lib.Current(m)));
+        install.Enabled=valid&&lib.Loaded&&(s=="Not installed" || (present&&updates!=null&&updates.CanUpdate(m)));
+    }
+    async void UpdateMods(Mod only){
+        if(updates==null)return;
+        var focus=Selected;
+        status.Text=await updates.Run(this,status,false,only);
+        try{ShowMods(focus);}catch(Exception e){Error(e);}
     }
     internal static void ShowHistory(Form owner,Mod m){
         if(m==null || m.History.Count==0)return;
@@ -277,9 +312,12 @@ class Manager : Form {
     async void Reload(){
         var selected=Selected;
         Enabled=false;status.Text="Checking GitHub...";
+        updates=null;
+        ModUpdates.ResetButtons(updateAll,skipped,false);
         try{
             byte[] data=await Task.Run(()=>Library.Fetch(Library.Base+"catalog.tsv"));
             lib.Parse(Encoding.UTF8.GetString(data));
+            try{updates=await Task.Run(()=>ModUpdates.Load(lib));}catch(Exception){updates=null;}
             try{
                 var notes=await Task.Run(()=>Library.Fetch(Library.Base+"changes.tsv"));
                 lib.ReadChanges(Encoding.UTF8.GetString(notes));
@@ -288,7 +326,8 @@ class Manager : Form {
                 status.Text="Changelogs unavailable. You can still manage mods. Try Refresh later.";
             }
             ShowMods(selected==null?null:lib.Mods.Find(m=>m.Id==selected.Id));
-        }catch(Exception e){Error(e);}
+            if(updates==null)status.Text="Could not check installed versions. Try Refresh later.";
+        }catch(Exception e){Error(e);Actions();}
         finally{Enabled=true;}
     }
     async void Change(string action){

@@ -11,7 +11,13 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 3. On a clean installation, click **Install BepInEx**. The manager downloads BepInEx 5.4.23.3 for Windows x64 from its official GitHub release. Existing loaders are left in place.
 4. Select a mod and click **Install**. Repeat for the mods you want. Launch the game normally through Steam.
 
-Use **Refresh** to check the online catalog, select a mod marked **Different version** and click **Update**. **Disable** keeps the file. **Remove** moves it to a backup outside the plugins folder. Updating preserves the enabled or disabled state.
+## Updating installed mods
+
+The manager checks installed mods when it opens and when you click **Refresh**. The first time, select your game folder. Close the game and click **Update all** to apply every available mod update, or select a single mod and click **Update**. The Classic edition uses **Alles bijwerken** and **Overgeslagen**.
+
+The number on the button counts older official builds installed in BepInEx/plugins. Disabled mods stay disabled. Missing mods are never installed by a bulk update. Open **Skipped** to see unrecognised files, local changes or conflicts. Only official files with a known older checksum are replaced.
+
+All downloads are verified before any replacement. Previous files are backed up in BrandjuhNL-Backups. If replacement fails, the manager attempts to roll back the batch. **Disable** keeps a mod on disk. **Remove** moves it to a backup.
 
 ## Updating the manager
 
