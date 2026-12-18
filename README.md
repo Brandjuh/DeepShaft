@@ -35,7 +35,7 @@ The [changelogs](changes.tsv) start with each mod's first public release. The ve
 
 ## English controls
 
-All eleven mods use English for their own interface and alerts. Names and messages supplied by the game follow its language settings.
+All mods use English for their own interface and alerts. Names and messages supplied by the game follow its language settings.
 
 | Mod | How to use it |
 |---|---|
@@ -45,6 +45,7 @@ All eleven mods use English for their own interface and alerts. Names and messag
 | Roadheader Operator | Start automatic digging and press **F8** before leaving the cab. **F9** toggles track extension. |
 | Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
+| Native Flight (Fly / Noclip) | Press **F6** on foot to toggle flight. Move with **WASD**, rise with **Space** and descend with **Ctrl**. Hold **Shift** to boost. Use the **scroll wheel** to change speed. |
 | Money Trainer | **F10** opens the money controls. |
 | Workbench | Toggle **No Materials** in the Workbench. Closing the menu resets the option. |
 
@@ -57,7 +58,8 @@ Train Driver, Status Lights and Elevator Belt Fix work automatically.
 ## Before playing
 
 - Reference environment: Windows x64, .NET Framework 4.8, Deep Shaft Steam build 27470053. Game updates can break mods.
-- Money Trainer and Workbench are optional cheats. Update Roadheader Operator to the latest version before installing the separate trainer.
+- Native Flight lets you pass through terrain and objects in single-player. You take no damage and use no oxygen in flight. If a wall blocks your exit, flight stays on. Get close to the ground before switching off to avoid fall damage. Saving in flight records your takeoff position. **Shift + F6** still opens Train Routes.
+- Native Flight, Money Trainer and Workbench are optional cheats. Update Roadheader Operator to the latest version before installing the separate trainer.
 - Automatic steering is experimental. The bridge can stop at its swivel limit. Check train power and the unloading route.
 - Removing mods does not undo changes to terrain or money. Saving without Roadheader Operator may discard extra crew and levelling data.
 - The manager and plugins are unsigned. Only install files from sources you trust.

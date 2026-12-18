@@ -19,3 +19,4 @@ TrainRoutes	1.0.0	2026-12-18	First public release. Shift + F6 assigns a loading 
 MoneyTrainer	1.0.0	2026-12-18	First public release as a standalone mod. F10 adds or subtracts $1M, $10M or a custom amount. The balance cannot drop below zero.
 Workbench	1.0.2	2026-12-18	The crafting toggle now reads NO MATERIALS and shows ON or OFF.
 Workbench	1.0.1	2026-12-18	First public release. Craft without ingredients while keeping normal time and power requirements. Closing the Workbench resets the option.
+FlyNoClip	1.0.0	2026-12-18	Fly through rock and objects in single-player. Press F6 on foot to toggle flight. Move with WASD, go up with Space and down with Ctrl. Hold Shift to boost and use the scroll wheel to adjust speed. You are protected from damage and oxygen loss while flying. Move clear of obstacles and close to the ground before switching off. Saves made in flight use your takeoff position.
