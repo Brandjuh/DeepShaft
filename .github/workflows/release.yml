@@ -29,5 +29,7 @@ jobs:
       - name: Announce published manager on Discord
         if: startsWith(github.ref, 'refs/tags/v')
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          OVERVIEW_ID: ${{ vars.DISCORD_OVERVIEW_ID }}
+          LATEST_TAG: ${{ github.ref_name }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_COMMUNITY_WEBHOOK_URL }}
         run: python .github/notify.py manager

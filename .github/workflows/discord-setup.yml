@@ -1,0 +1,42 @@
+name: Discord overview setup
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type CREATE to publish the first community overview
+        required: true
+permissions:
+  contents: read
+jobs:
+  setup:
+    if: >-
+      github.repository == 'Brandjuh/DeepShaft' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 &&
+      ((github.event_name == 'push' && github.event.head_commit.message == 'Test Discord overview [test-server]') ||
+      (github.event_name == 'workflow_dispatch' && inputs.confirmation == 'CREATE' && !vars.DISCORD_OVERVIEW_ID))
+    runs-on: ubuntu-latest
+    concurrency: discord-overview-setup
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/test_notify.py
+      - name: Read latest published manager version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          echo "LATEST_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Test overview and grouped update on the test server
+        if: github.event_name == 'push'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 .github/notify.py test
+      - name: Create the community overview once
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_COMMUNITY_WEBHOOK_URL }}
+          OVERVIEW_ID: ${{ vars.DISCORD_OVERVIEW_ID }}
+        run: python3 .github/notify.py initialize

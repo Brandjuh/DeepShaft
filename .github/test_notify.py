@@ -30,6 +30,10 @@ class AnnouncementTests(unittest.TestCase):
             self.assertEqual(len(messages), 2)
             self.assertIn("Update all", messages[0]["embeds"][0]["description"])
             self.assertIn("Install", messages[1]["embeds"][0]["description"])
+            combined = notify.grouped(messages)["embeds"][0]["description"]
+            self.assertIn("Alpha v1.1.0", combined)
+            self.assertIn("Beta v1.0.0", combined)
+            self.assertIsNone(notify.grouped([]))
             with self.assertRaises(ValueError):
                 notify.mods("", catalog.replace(sha, "invalid"), changes, path)
 
@@ -37,14 +41,35 @@ class AnnouncementTests(unittest.TestCase):
     def test_delivery(self, client):
         conn = client.return_value
         conn.getresponse.return_value.status = 200
-        conn.getresponse.return_value.read.return_value = b'{"id":"123"}'
+        conn.getresponse.return_value.read.return_value = b'{"id":"123456789012345678"}'
         data = notify.manager("v1.0.0", "Test")
-        notify.post("https://discord.com/api/webhooks/123/example", data)
+        notify.discord("https://discord.com/api/webhooks/123/example", "POST", data)
         conn.request.assert_called_once()
         self.assertTrue(conn.request.call_args.args[1].endswith("?wait=true"))
         self.assertEqual(json.loads(conn.request.call_args.args[2]), data)
         with self.assertRaises(SystemExit):
-            notify.post("https://example.com/", data)
+            notify.discord("https://example.com/", data)
+
+
+    def test_overview(self):
+        index = notify.overview(Path("catalog.tsv").read_text("utf-8-sig"), "v1.3.1")
+        self.assertIn("Build Grid", index["embeds"][0]["description"])
+        mid = "123456789012345678"
+        hook = {"channel_id": mid, "guild_id": mid}
+        saved = dict(index, channel_id=mid, edited_timestamp="now")
+        with patch("notify.discord", side_effect=[hook, {"id": mid}, {}, saved]) as send:
+            notify.publish("mock", index, None, "", True)
+            self.assertEqual(send.call_args_list[2].args, ("mock", "PATCH", index, mid))
+        with patch("notify.discord", side_effect=[hook, {}, saved]) as send:
+            notify.publish("mock", index, None, mid)
+            self.assertEqual(send.call_count, 3)
+        with patch("notify.discord", side_effect=[hook, SystemExit()]) as send:
+            with self.assertRaises(SystemExit):
+                notify.publish("mock", index, index, mid)
+            self.assertEqual(send.call_count, 2)
+        with patch.dict("notify.os.environ", {"OVERVIEW_ID": ""}), patch("notify.sys.argv", ["x", "mods"]), patch("notify.discord") as send:
+            notify.main()
+            send.assert_not_called()
 
 
 if __name__ == "__main__":

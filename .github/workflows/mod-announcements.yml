@@ -15,9 +15,16 @@ jobs:
           persist-credentials: false
       - name: Test Discord messages without sending
         run: python3 .github/test_notify.py
+      - name: Read published version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          echo "LATEST_TAG=$tag" >> "$GITHUB_ENV"
       - name: Announce new mod versions on Discord
         if: github.run_attempt == 1
         env:
+          OVERVIEW_ID: ${{ vars.DISCORD_OVERVIEW_ID }}
           BEFORE: ${{ github.event.before }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_COMMUNITY_WEBHOOK_URL }}
         run: python3 .github/notify.py mods

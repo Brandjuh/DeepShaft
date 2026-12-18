@@ -14,8 +14,9 @@ Never include game assemblies, personal saves, configuration, local debug paths 
 
 ## Discord announcements
 
-Write all interfaces, changelogs, release notes and announcements in English. Store the target channel's webhook URL only in the GitHub Actions repository secret DISCORD_WEBHOOK_URL. If the secret is missing, publishing continues without sending.
+Keep the manager, mods, release notes and announcements in English. Use repository Actions secrets only for webhook URLs. Never include a URL in code or logs.
 
-The tag workflow posts Release.md once after publishing a stable manager release. Use the tag workflow for releases. A push to main changing catalog.tsv sends one announcement per new or updated mod version from changes.tsv. Publish the DLL, catalog and notes together. Formatting edits and unchanged versions do not trigger new messages. Mentions are disabled.
-
-Test with python .github/test_notify.py. Check the channel if a delivery fails. Rerunning the mod workflow skips sends to avoid duplicates. Adding a secret does not send earlier announcements.
+- DISCORD_WEBHOOK_URL is reserved for the test server. A main push with the exact commit subject and no body "Test Discord overview [test-server]" creates two test posts. Inspect the channel before repeating.
+- DISCORD_COMMUNITY_WEBHOOK_URL is the community webhook. Adding it alone does nothing. With approval, run Discord overview setup manually on main with CREATE once. Save the returned numeric message ID as the repository Actions variable DISCORD_OVERVIEW_ID. Never repeat setup to recover an ID. Copy it from the existing post instead.
+- Once activated, a main push changing catalog.tsv edits the overview and sends one combined update for new versions using changes.tsv. Publish DLLs, catalog and notes together. A stable manager tag updates the same overview and announces Release.md after publication. Mentions are disabled.
+- Run python -B .github/test_notify.py before publishing. Failed edits stop delivery. Check the channel before retrying. Do not rotate the webhook to another channel without setting up a new overview.
