@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
 using System.Reflection;
-[assembly:AssemblyTitle("Deep Shaft Modbeheer")]
+[assembly:AssemblyTitle("Deep Shaft Classic Manager")]
 namespace BrandjuhNL.Local {
 public class Manager:Form {
  const string suffix=".disabled";
@@ -50,7 +50,7 @@ public class Manager:Form {
   int request=++checkId;
   updates=null;
   ModUpdates.ResetButtons(updateAll,skipped,true);
-  updateAll.Text="Controleren...";
+  updateAll.Text="Checking...";
   try{
    var updated=await System.Threading.Tasks.Task.Run(()=>{
     var data=new Library{Root=root};
@@ -68,7 +68,7 @@ public class Manager:Form {
     updates=scan;ScanUpdates();
    }
   }catch(Exception){
-   if(!IsDisposed && request==checkId)updateAll.Text="Controle mislukt";
+   if(!IsDisposed && request==checkId)updateAll.Text="Check failed";
   }
  }
  class Mod {
@@ -78,12 +78,12 @@ public class Manager:Form {
    string name=file.Substring(folder.Length+1);
    if(!on) name=name.Substring(0,name.Length-suffix.Length);
    switch(name){
-    case "BrandjuhNL.TrainDriver.dll":return "NPC-machinist     ·     TrainDriver.dll";
-    case "BrandjuhNL.StatusLights.dll":return "Statuslampen     ·     StatusLights.dll";
-    case "BrandjuhNL.BeltHeight.dll":return "Bandhoogte     ·     BeltHeight.dll";
-    case "BrandjuhNL.BuildGrid.dll":return "Bouwraster     ·     BuildGrid.dll";
-    case "BrandjuhNL.ElevatorBelt.dll":return "Elevatoraansluiting     ·     ElevatorBelt.dll";
-    case "BrandjuhNL.RoadheaderOperator.dll":return "NPC en crew     ·     RoadheaderOperator.dll";
+    case "BrandjuhNL.TrainDriver.dll":return "Train Driver     ·     TrainDriver.dll";
+    case "BrandjuhNL.StatusLights.dll":return "Status Lights     ·     StatusLights.dll";
+    case "BrandjuhNL.BeltHeight.dll":return "Belt Height     ·     BeltHeight.dll";
+    case "BrandjuhNL.BuildGrid.dll":return "Build Grid     ·     BuildGrid.dll";
+    case "BrandjuhNL.ElevatorBelt.dll":return "Elevator Belt Fix     ·     ElevatorBelt.dll";
+    case "BrandjuhNL.RoadheaderOperator.dll":return "Roadheader Operator     ·     RoadheaderOperator.dll";
    }
    return name;
   }
@@ -100,23 +100,23 @@ public class Manager:Form {
   foreach(string child in Directory.GetDirectories(path))foreach(Mod m in Read(child))yield return m;
  }
  static void Apply(List<Mod> mods,bool[] checks){
-  if(Running())throw new IOException("Sluit Deep Shaft voordat je de wijzigingen opslaat.");
+  if(Running())throw new IOException("Close Deep Shaft before saving changes.");
   var changes=new List<Tuple<string,string>>();
   for(int i=0;i<mods.Count;i++){
    Mod m=mods[i]; if(m.on==checks[i])continue;
    string target=m.on?m.file+suffix:m.file.Substring(0,m.file.Length-suffix.Length);
-   if(!File.Exists(m.file)||File.Exists(target))throw new IOException("Bestandsconflict bij "+m.file+". Vernieuw de lijst.");
+   if(!File.Exists(m.file)||File.Exists(target))throw new IOException("File conflict at "+m.file+". Refresh the list.");
    changes.Add(Tuple.Create(m.file,target));
   }
   int done=0;
   try{
    foreach(var change in changes){
-    if(Running())throw new IOException("Deep Shaft is gestart.");
+    if(Running())throw new IOException("Deep Shaft is running.");
     File.Move(change.Item1,change.Item2);done++;
    }
   }catch(Exception e){
    string msg=e.Message;
-   for(int i=done-1;i>=0;i--)try{File.Move(changes[i].Item2,changes[i].Item1);}catch(Exception ex){msg+="\nHerstellen mislukt. "+ex.Message;}
+   for(int i=done-1;i>=0;i--)try{File.Move(changes[i].Item2,changes[i].Item1);}catch(Exception ex){msg+="\nRestore failed. "+ex.Message;}
    throw new IOException(msg);
   }
  }
@@ -129,18 +129,18 @@ public class Manager:Form {
   b.FlatAppearance.BorderSize=0;b.Click+=delegate{action();};Controls.Add(b);return b;
  }
  Manager(){
-  Text="Deep Shaft  |  BrandjuhNL Modbeheer";
+  Text="Deep Shaft  |  BrandjuhNL Classic Manager";
   Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(22,29,37);ForeColor=Color.White;
   ClientSize=new Size(700,536);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
-  Caption("DEEP SHAFT    /    MODBEHEER",19,17,accent).Width=405;
-  var update=ActionButton("Update controleren",438,238,delegate{});
+  Caption("DEEP SHAFT    /    CLASSIC",19,17,accent).Width=405;
+  var update=ActionButton("Check manager",438,238,delegate{});
   update.Top=14;
   new Updater(this,update,true,delegate{
    return Enumerable.Range(0,list.Items.Count).Any(i=>list.GetItemChecked(i)!=((Mod)list.Items[i]).on);
   });
-  Caption("Vink de gewenste mods aan.",68,10,Color.WhiteSmoke).Width=251;
-  updateAll=ActionButton("Alles bijwerken",283,192,UpdateMods);
-  skipped=ActionButton("Overgeslagen",485,191,delegate{if(updates!=null)updates.Report(this);});
+  Caption("Select mods to enable.",68,10,Color.WhiteSmoke).Width=251;
+  updateAll=ActionButton("Update all",283,192,UpdateMods);
+  skipped=ActionButton("Skipped",485,191,delegate{if(updates!=null)updates.Report(this);});
   updateAll.Top=skipped.Top=58;
   ModUpdates.ResetButtons(updateAll,skipped,true);
   list.SetBounds(24,105,652,230);list.CheckOnClick=false;list.IntegralHeight=false;list.HorizontalScrollbar=true;
@@ -149,10 +149,10 @@ public class Manager:Form {
   latest=Caption("",346,10,accent);
   latest.Height=48;
   status=Caption("",462,10,accent);
-  ActionButton("Alles aan",24,106,delegate{All(true);});ActionButton("Alles uit",141,106,delegate{All(false);});
-  ActionButton("Vernieuwen",258,115,delegate{Reload("");RefreshHistory();});
+  ActionButton("Enable all",24,106,delegate{All(true);});ActionButton("Disable all",141,106,delegate{All(false);});
+  ActionButton("Refresh",258,115,delegate{Reload("");RefreshHistory();});
   history=ActionButton("Changelog",384,140,delegate{BrandjuhNL.Manager.ShowHistory(this,SelectedMod());});
-  save=ActionButton("Opslaan",535,141,SaveMods);save.BackColor=accent;save.ForeColor=Color.Black;
+  save=ActionButton("Save",535,141,SaveMods);save.BackColor=accent;save.ForeColor=Color.Black;
   var assembly=Assembly.GetExecutingAssembly();
   using(var cat=new StreamReader(assembly.GetManifestResourceStream("catalog.tsv")))
   using(var notes=new StreamReader(assembly.GetManifestResourceStream("changes.tsv"))){
@@ -161,7 +161,7 @@ public class Manager:Form {
   list.SelectedIndexChanged+=delegate{UpdateHistory();};
   Shown+=delegate{RefreshHistory();};
   UpdateHistory();
-  list.ItemCheck+=delegate(object sender,ItemCheckEventArgs e){status.Text="Keuze nog niet opgeslagen.";};
+  list.ItemCheck+=delegate(object sender,ItemCheckEventArgs e){status.Text="Unsaved changes.";};
   Reload("");
  }
  void All(bool on){for(int i=0;i<list.Items.Count;i++)list.SetItemChecked(i,on);}
@@ -170,14 +170,14 @@ public class Manager:Form {
   try{
    foreach(var m in Read(folder).OrderBy(m=>m.file))list.Items.Add(m,m.on);
    save.Enabled=list.Items.Count>0;
-   status.Text=prefix+list.CheckedItems.Count+" van "+list.Items.Count+" actief. "+(Running()?"Sluit het spel voor het opslaan.":"");
+   status.Text=prefix+list.CheckedItems.Count+" of "+list.Items.Count+" enabled. "+(Running()?"Close the game before saving.":"");
   }catch(Exception ex){status.Text=ex.Message;}
  }
  void SaveMods(){
   try{
    var mods=list.Items.Cast<Mod>().ToList();
    Apply(mods,Enumerable.Range(0,mods.Count).Select(i=>list.GetItemChecked(i)).ToArray());
-   Reload("Opgeslagen. ");ScanUpdates();
+   Reload("Saved. ");ScanUpdates();
   }catch(Exception ex){MessageBox.Show(ex.Message,Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
  }
  [STAThread] public static int Main(string[] args){

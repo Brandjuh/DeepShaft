@@ -11,3 +11,11 @@ Use a Windows checkout of Brandjuh/DeepShaft. Each row of mods.tsv contains a pl
 Keep the update format compatible with 1.2.0. The three ASCII lines in manager-update.txt are the stable version tag, the uppercase SHA-256 of DeepShaft-Mod-Manager.zip and the uppercase SHA-256 of DeepShaft-Classic.zip. Keep both executable names and archive names stable. Only mark a fully tested release as latest. Verify the published assets using Tests.exe with the local BepInEx archive and the argument live.
 
 Never include game assemblies, personal saves, configuration, local debug paths or development probes. Keep checksums synchronized. They detect inconsistent downloads. Access to the repository controls which binaries players receive.
+
+## Discord announcements
+
+Write all interfaces, changelogs, release notes and announcements in English. Store the target channel's webhook URL only in the GitHub Actions repository secret DISCORD_WEBHOOK_URL. If the secret is missing, publishing continues without sending.
+
+The tag workflow posts Release.md once after publishing a stable manager release. Use the tag workflow for releases. A push to main changing catalog.tsv sends one announcement per new or updated mod version from changes.tsv. Publish the DLL, catalog and notes together. Formatting edits and unchanged versions do not trigger new messages. Mentions are disabled.
+
+Test with python .github/test_notify.py. Check the channel if a delivery fails. Rerunning the mod workflow skips sends to avoid duplicates. Adding a secret does not send earlier announcements.

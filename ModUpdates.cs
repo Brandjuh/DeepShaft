@@ -114,8 +114,8 @@ sealed class ModUpdates {
     }
     public static void ResetButtons(Button all,Button skipped,bool classic){
         all.Enabled=skipped.Enabled=false;
-        all.Text=classic?"Alles bijwerken":"Update all";
-        skipped.Text=classic?"Overgeslagen":"Skipped";
+        all.Text="Update all";
+        skipped.Text="Skipped";
     }
     public void Buttons(Button all,Button skipped,bool classic){
         ResetButtons(all,skipped,classic);
@@ -134,13 +134,13 @@ sealed class ModUpdates {
         owner.Enabled=false;
         FormClosingEventHandler guard=delegate(object s,FormClosingEventArgs e){if(e.CloseReason==CloseReason.UserClosing)e.Cancel=true;};
         owner.FormClosing+=guard;
-        status.Text=classic?"Downloads controleren...":"Downloading and verifying updates...";
+        status.Text="Downloading and verifying updates...";
         try{
             await Task.Run(()=>Apply(m=>UpdatePackage.Download(Library.Base+"packages/"+m.FileName+"?sha="+m.Sha,16777216),Library.Closed,only));
-            return classic?"Bijgewerkt: "+count+".":"Updated "+count+(count==1?" mod.":" mods.");
+            return "Updated "+count+(count==1?" mod.":" mods.");
         }catch(Exception e){
             MessageBox.Show(owner,e.Message,owner.Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
-            return classic?"Bijwerken afgebroken.":"Update stopped.";
+            return "Update stopped.";
         }finally{owner.FormClosing-=guard;owner.Enabled=true;}
     }
 }

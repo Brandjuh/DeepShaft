@@ -91,7 +91,7 @@ internal sealed class Updater {
     public Updater(Form form,Button control,bool local,Func<bool> unsaved){
         owner=form;button=control;classic=local;pending=unsaved;
         owner.Text+="   /   v"+current.ToString(3);
-        button.Text=classic?"Update controleren":"Check manager";
+        button.Text="Check manager";
         owner.Shown+=delegate{Check(false);};
         owner.FormClosing+=delegate(object sender,FormClosingEventArgs e){
             if(busy && e.CloseReason==CloseReason.UserClosing)e.Cancel=true;
@@ -100,7 +100,7 @@ internal sealed class Updater {
     }
     async void Check(bool manual){
         button.Enabled=false;
-        button.Text=classic?"Controleren...":"Checking...";
+        button.Text="Checking...";
         try{
             var pkg=await Task.Run(()=>UpdatePackage.Parse(Encoding.ASCII.GetString(
                 UpdatePackage.Download(UpdatePackage.Manifest,512)),classic));
@@ -108,24 +108,24 @@ internal sealed class Updater {
             if(pkg.Target>current){
                 available=pkg;
                 button.BackColor=Color.FromArgb(255,172,78);button.ForeColor=Color.Black;
-                button.Text=classic?"Herstart met "+pkg.Tag:"Update & restart  "+pkg.Tag;
+                button.Text="Update & restart  "+pkg.Tag;
                 button.UseMnemonic=false;
-            }else button.Text=classic?"Versie is actueel":"Manager up to date";
+            }else button.Text="Manager up to date";
         }catch(Exception e){
             if(owner.IsDisposed)return;
-            button.Text=classic?"Opnieuw controleren":"Retry update check";
+            button.Text="Retry update check";
             if(manual)MessageBox.Show(owner,e.Message,owner.Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
         }finally{if(!owner.IsDisposed)button.Enabled=true;}
     }
     async void Install(){
         if(busy || available==null)return;
         if(pending!=null && pending()){
-            MessageBox.Show(owner,"Sla eerst je modkeuze op of klik op Vernieuwen om deze te verwerpen.",owner.Text);
+            MessageBox.Show(owner,"Save your mod selection first or click Refresh to discard it.",owner.Text);
             return;
         }
         busy=true;
         string label=button.Text;
-        button.Text=classic?"Bijwerken...":"Updating...";
+        button.Text="Updating...";
         owner.Enabled=false;
         try{
             var bytes=await Task.Run(()=>UpdatePackage.Download(available.Url,16777216));
@@ -136,7 +136,7 @@ internal sealed class Updater {
             busy=false;
             if(!owner.IsDisposed){
                 owner.Enabled=true;button.Text=label;
-                MessageBox.Show(owner,(classic?"Bijwerken mislukt. ":"Update failed. ")+e.Message,
+                MessageBox.Show(owner,("Update failed. ")+e.Message,
                     owner.Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
         }

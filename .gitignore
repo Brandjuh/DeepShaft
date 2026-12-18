@@ -8,3 +8,4 @@
 *.bak
 /manager-update.txt
 /SHA256.txt
+__pycache__/

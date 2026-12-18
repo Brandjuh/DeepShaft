@@ -13,7 +13,7 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 
 ## Updating installed mods
 
-The manager checks installed mods when it opens and when you click **Refresh**. The first time, select your game folder. Close the game and click **Update all** to apply every available mod update, or select a single mod and click **Update**. The Classic edition uses **Alles bijwerken** and **Overgeslagen**.
+The manager checks installed mods when it opens and when you click **Refresh**. The first time, select your game folder. Close the game and click **Update all** to apply every available mod update, or select a single mod and click **Update**.
 
 The number on the button counts older official builds installed in BepInEx/plugins. Disabled mods stay disabled. Missing mods are never installed by a bulk update. Open **Skipped** to see unrecognised files, local changes or conflicts. Only official files with a known older checksum are replaced.
 
@@ -25,7 +25,7 @@ If you're on 1.1.0 or earlier, download and extract 1.2.0 or later once. Keep th
 
 The update replaces only the running manager. Your mods, settings and saves stay in place. The previous executable is kept alongside it with a unique `.previous` suffix. If the new program fails to launch immediately, the manager tries to restore the previous version. To roll back manually, close the manager, move the new file aside and rename the backup to the original filename.
 
-**Classic edition** is the Dutch bulk enable/disable tool for existing installations. Place BrandjuhNL.ModLoader.exe next to DeepShaft.exe. Save pending changes before clicking **Herstart met**. Both editions stay on their own update channel.
+**Classic edition** is the optional bulk enable/disable tool for existing installations. Place BrandjuhNL.ModLoader.exe next to DeepShaft.exe. Save pending changes before clicking **Update & restart**. Both editions stay on their own update channel.
 
 ## What's changed in each mod?
 
