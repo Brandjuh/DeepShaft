@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 [assembly:System.Reflection.AssemblyCompany("BrandjuhNL")]
-[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.2.0.0")]
 namespace BrandjuhNL {
 class ReleaseNote {
     public string Number,Date,Summary;
@@ -187,6 +187,8 @@ class Manager : Form {
             }
         });
         loader=ButtonAt("Install BepInEx",244,97,205,delegate{Change("Loader");});
+        var update=ButtonAt("Check manager",554,97,273,delegate{});
+        new Updater(this,update,false,null);
         Put(list,24,151,803,327,"");
         list.View=View.Details;list.FullRowSelect=true;list.MultiSelect=false;list.HideSelection=false;
         list.BackColor=Color.FromArgb(30,40,52);list.ForeColor=ForeColor;list.BorderStyle=BorderStyle.None;

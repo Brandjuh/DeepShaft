@@ -1,16 +1,52 @@
 using System;
 using System.IO;
 using System.Net;
+using System.Diagnostics;
+using System.Reflection;
 namespace BrandjuhNL {
 class Tests {
     static void Check(bool ok){if(!ok)throw new Exception("Test failure");}
     static void Reject(Action a){try{a();}catch(IOException){return;}throw new Exception("Unexpected success");}
+    static void Invalid(Action a){try{a();}catch(InvalidDataException){return;}throw new Exception("Accepted invalid update");}
+    static void TestUpdate(string dir,bool classic){
+        string manifest=File.ReadAllText("manager-update.txt");
+        var pkg=UpdatePackage.Parse(manifest,classic);
+        var zip=File.ReadAllBytes(pkg.Archive);
+        var data=File.ReadAllBytes(pkg.Executable);
+        Check(pkg.Target==Assembly.GetExecutingAssembly().GetName().Version);
+        Check(Library.Hash(pkg.Validate(zip))==Library.Hash(data));
+        Invalid(()=>pkg.Validate(new byte[1]));
+        Invalid(()=>pkg.Validate(File.ReadAllBytes(UpdatePackage.Parse(manifest,!classic).Archive)));
+        Invalid(()=>UpdatePackage.Parse(manifest.Replace(pkg.Tag,"v1.2.0-beta"),classic));
+        string path=Path.Combine(dir,pkg.Executable);
+        File.WriteAllText(path,"previous");
+        pkg.Target=new Version(0,0,0,0);
+        Invalid(()=>pkg.Install(zip,path,x=>{}));
+        pkg.Target=Assembly.GetExecutingAssembly().GetName().Version;
+        Reject(()=>pkg.Install(zip,path,x=>{throw new IOException("Startup failed");}));
+        Check(File.ReadAllText(path)=="previous");
+        File.Copy(Assembly.GetExecutingAssembly().Location,path,true);
+        using(var p=Process.Start(new ProcessStartInfo(path,classic?"--swap-classic":"--swap-public"){UseShellExecute=false})){
+            Check(p.WaitForExit(20000) && p.ExitCode==0);
+        }
+        Check(Library.Hash(File.ReadAllBytes(path))==Library.Hash(data));
+        Console.WriteLine("Passed running upgrade and rollback for "+pkg.Executable);
+    }
     public static void Main(string[] args){
         ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
+        if(args.Length==1 && (args[0]=="--swap-classic" || args[0]=="--swap-public")){
+            var pkg=UpdatePackage.Parse(File.ReadAllText("manager-update.txt"),args[0]=="--swap-classic");
+            string path=Assembly.GetExecutingAssembly().Location;
+            Check(Path.GetFileName(path)==pkg.Executable);
+            pkg.Install(File.ReadAllBytes(pkg.Archive),path,x=>Check(AssemblyName.GetAssemblyName(x).Version==pkg.Target));
+            return;
+        }
         string dir=Path.Combine(Path.GetTempPath(),"DS-"+Guid.NewGuid().ToString("N").Substring(0,16));
         var l=new Library{Root=dir};
         try{
             Directory.CreateDirectory(Path.Combine(dir,"DeepShaft_Data/Managed"));
+            TestUpdate(dir,false);
+            TestUpdate(dir,true);
             File.WriteAllText(Path.Combine(dir,"DeepShaft.exe"),"test");
             File.WriteAllText(Path.Combine(dir,"DeepShaft_Data/Managed/DeepShaft.Runtime.dll"),"test");
             byte[] zip=args.Length==0?Library.Fetch(Library.LoaderUrl):File.ReadAllBytes(args[0]);
@@ -18,6 +54,18 @@ class Tests {
             l.InstallLoader(zip); Check(l.Loaded);Reject(()=>l.InstallLoader(zip));
             Reject(()=>l.Parse("../bad"));
             bool live=args.Length>1;
+            if(live){
+                string text=System.Text.Encoding.ASCII.GetString(UpdatePackage.Download(UpdatePackage.Manifest,512));
+                foreach(bool classic in new[]{false,true}){
+                    var pkg=UpdatePackage.Parse(text,classic);
+                    Check(pkg.Target==Assembly.GetExecutingAssembly().GetName().Version);
+                    var downloaded=pkg.Validate(UpdatePackage.Download(pkg.Url,16777216));
+                    var target=Path.Combine(dir,pkg.Executable);
+                    File.WriteAllBytes(target,downloaded);
+                    Check(AssemblyName.GetAssemblyName(target).Version==pkg.Target);
+                    Console.WriteLine("Verified live release "+pkg.Tag+" "+pkg.Executable);
+                }
+            }
             l.Parse(live?System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"catalog.tsv")):File.ReadAllText("catalog.tsv"));
             string notes=live?System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"changes.tsv")):File.ReadAllText("changes.tsv");
             Reject(()=>l.ReadChanges(""));

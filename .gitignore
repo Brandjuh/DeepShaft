@@ -6,3 +6,5 @@
 *.previous
 *.dshaft*
 *.bak
+/manager-update.txt
+/SHA256.txt

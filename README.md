@@ -13,6 +13,14 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 
 Use **Refresh** to check the online catalog, select a mod marked **Different version** and click **Update**. **Disable** keeps the file. **Remove** moves it to a backup outside the plugins folder. Updating preserves the enabled or disabled state.
 
+## Updating the manager
+
+If you're on 1.1.0 or earlier, download and extract 1.2.0 or later once. Keep the executable in a writable folder. Starting with 1.2.0, the manager checks the latest stable GitHub release on startup. Click **Update & restart** to download the matching edition, verify the ZIP checksum and executable version, and restart. You can also click the version button to check again.
+
+The update replaces only the running manager. Your mods, settings and saves stay in place. The previous executable is kept alongside it with a unique `.previous` suffix. If the new program fails to launch immediately, the manager tries to restore the previous version. To roll back manually, close the manager, move the new file aside and rename the backup to the original filename.
+
+**Classic edition** is the Dutch bulk enable/disable tool for existing installations. Place BrandjuhNL.ModLoader.exe next to DeepShaft.exe. Save pending changes before clicking **Herstart met**. Both editions stay on their own update channel.
+
 ## What's changed in each mod?
 
 Select a mod to see its latest change below the description. Click **Changelog** to see all public versions, newest first. You can read the notes before selecting a game folder or installing anything. Press **Esc** to close the history.
