@@ -1,0 +1,11 @@
+BeltHeight	1.0.0	Belt Height	H switches height mode. Page Up / Down adjusts clearance. Home restores automatic placement.
+BuildGrid	1.0.0	Build Grid	F11 toggles a fixed 0.471 m construction grid and placement snapping.
+ElevatorBelt	1.0.0	Elevator Belt Fix	Aligns newly placed conveyors with the upper outlet of a Bucket Elevator.
+ManualRockBolts	1.1.1	Manual Rock Bolts	Z cycles Rock Drill modes. Place or remove anchors with compressed air.
+NpcRefuel	1.0.0	NPC Refuel	Requests paid refuelling at 12% for eligible NPC vehicles.
+RoadheaderOperator	0.11.0	Roadheader Operator	F8 automates Roadheader and TBM. F9 controls rails. Includes crew and levelling. Steering is experimental. Back up saves before removal.
+StatusLights	1.0.1	Status Lights	Adds signal towers for machines, elevators and belts. Amber indicates a wait or blockage.
+TrainDriver	1.0.0	Train Driver	Shows an NPC in the cab of automatic trains. Visual only.
+TrainRoutes	1.0.0	Train Routes	Shift + F6 assigns a loading point and Dump Station to each train per save.
+MoneyTrainer	1.0.0	Money Trainer	Optional cheat. Press F10 to add or subtract funds. Changes persist in your save.
+Workbench	1.0.1	Workbench	Optional cheat. Craft without ingredients until the Workbench closes. Time and power still apply.

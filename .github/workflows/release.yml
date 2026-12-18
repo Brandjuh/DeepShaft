@@ -1,0 +1,27 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate catalog and test the manager
+        shell: powershell
+        run: |
+          .\Catalog.ps1
+          git diff --exit-code -- catalog.tsv
+          if ($LASTEXITCODE) {throw 'Regenerate catalog.tsv before tagging'}
+          .\Build.ps1
+          (Get-FileHash DeepShaft-Mod-Manager.zip).Hash + '  DeepShaft-Mod-Manager.zip' | Set-Content SHA256.txt -Encoding ascii
+      - name: Publish Windows ZIP and checksum
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" DeepShaft-Mod-Manager.zip SHA256.txt --verify-tag --title "Deep Shaft Mod Manager $env:GITHUB_REF_NAME" --notes "Windows x64. Extract the ZIP and open DeepShaftManager.exe. Select your game and install only the mods you want. Back up saves first. Money Trainer is a separate download. Automatic steering is experimental."

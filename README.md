@@ -20,3 +20,7 @@ Use **Refresh** to check the online catalog. **Disable** keeps the file. **Remov
 - Automatic steering is experimental. The bridge can stop at its swivel limit. Check train power and the unloading route.
 - Removing mods does not undo changes to terrain or money. Saving without Roadheader Operator may discard extra crew and levelling data.
 - The manager and plugins are unsigned. Only install files from sources you trust.
+
+## Maintaining the catalog
+
+[Adding, updating and retiring mods](MAINTAINING.md)

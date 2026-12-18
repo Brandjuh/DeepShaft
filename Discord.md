@@ -13,3 +13,5 @@ I've been making a few mods to make solo mining a bit easier. Here's what I've g
 • **Train Routes** – Choose which machine each train serves and where it unloads.
 • **Money Trainer** – Add or remove funds with F10.
 • **Workbench** – Optionally craft without materials while keeping normal crafting times.
+
+Download: https://github.com/Brandjuh/DeepShaft/releases/latest
