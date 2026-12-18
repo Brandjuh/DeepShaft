@@ -11,6 +11,7 @@ I've been making a few mods to make solo mining a bit easier. Here's what I've g
 • **NPC Refuel** – Automatically request fuel for NPC vehicles and cooling water for the NPC-operated TBM.
 • **Train Driver** – Adds a visible driver to automatic trains.
 • **Train Routes** – Choose which machine each train serves and where it unloads.
+• **Huge Open Pit (Experimental)** – Choose **New Game > HUGE OPEN PIT > Start** for a 4,352 × 4,352 m claim. Test version. Back up your saves and use a separate world.
 • **Native Flight (Fly / Noclip)** – Press **F6** on foot to fly through terrain. **WASD** moves, **Space** goes up, **Ctrl** goes down, **Shift** boosts speed and the **scroll wheel** adjusts it.
 • **Money Trainer** – Add or remove funds with F10.
 • **Workbench** – Optionally craft without materials while keeping normal crafting times.

@@ -55,6 +55,14 @@ NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With Ro
 
 Train Driver, Status Lights and Elevator Belt Fix work automatically.
 
+## Huge Open Pit (Experimental)
+
+**Test version. Back up your saves and use a separate world.** Open **New Game**, select **HUGE OPEN PIT**, then edit the name if you like and select **Start**.
+
+The preset unlocks the built-in Huge map size. Each new world has a 4,352 × 4,352 m claim, a camp, a terraced open pit about 96 m deep, caves and water. The core stays at 1,550 m. Existing maps keep their original size.
+
+A local headless test generated, saved and reloaded a world with the same seed and dimensions. The menu button still needs visual testing. Long-term stability and performance on other PCs are unverified.
+
 ## Before playing
 
 - Reference environment: Windows x64, .NET Framework 4.8, Deep Shaft Steam build 27470053. Game updates can break mods.
