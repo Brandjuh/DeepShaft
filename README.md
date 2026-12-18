@@ -11,12 +11,29 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 3. On a clean installation, click **Install BepInEx**. The manager downloads BepInEx 5.4.23.3 for Windows x64 from its official GitHub release. Existing loaders are left in place.
 4. Select a mod and click **Install**. Repeat for the mods you want. Launch the game normally through Steam.
 
-Use **Refresh** to check the online catalog. **Disable** keeps the file. **Remove** moves it to a backup outside the plugins folder. Updating preserves the enabled or disabled state.
+Use **Refresh** to check the online catalog, select a mod marked **Different version** and click **Update**. **Disable** keeps the file. **Remove** moves it to a backup outside the plugins folder. Updating preserves the enabled or disabled state.
+
+## English controls
+
+All eleven mods use English for their own interface and alerts. Names and messages supplied by the game follow its language settings.
+
+| Mod | How to use it |
+|---|---|
+| Belt Height | **H** switches between **World height** and **Above ground**. **Page Up / Down** adjusts height. **Home** restores automatic routing. |
+| Build Grid | **F11** toggles the grid and snapping. |
+| Manual Rock Bolts | Use **Z** with the Rock Drill to select **Rock bolts**. Hold left click to install or right click to remove. Both need compressed air. |
+| Roadheader Operator | Start automatic digging and press **F8** before leaving the cab. **F9** toggles track extension. |
+| Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
+| Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
+| Money Trainer | **F10** opens the money controls. |
+| Workbench | Toggle **No Materials** in the Workbench. Closing the menu resets the option. |
+
+NPC Refuel, Train Driver, Status Lights and Elevator Belt Fix work automatically.
 
 ## Before playing
 
-- Reference environment: Windows x64, .NET Framework 4.8, Deep Shaft Steam build 27470053. Game updates can break mods. Some in-game labels are Dutch.
-- Money Trainer and Workbench are optional cheats. Update older Roadheader Operator builds to 0.11.0 before installing the separate trainer.
+- Reference environment: Windows x64, .NET Framework 4.8, Deep Shaft Steam build 27470053. Game updates can break mods.
+- Money Trainer and Workbench are optional cheats. Update Roadheader Operator to the latest version before installing the separate trainer.
 - Automatic steering is experimental. The bridge can stop at its swivel limit. Check train power and the unloading route.
 - Removing mods does not undo changes to terrain or money. Saving without Roadheader Operator may discard extra crew and levelling data.
 - The manager and plugins are unsigned. Only install files from sources you trust.
