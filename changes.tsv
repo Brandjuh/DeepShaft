@@ -6,8 +6,10 @@ ElevatorBelt	1.0.1	2026-12-18	Translated the conveyor compatibility error into E
 ElevatorBelt	1.0.0	2026-12-18	First public release. New conveyor connections line up with the upper outlet of a Bucket Elevator. Existing belts stay in place.
 ManualRockBolts	1.1.2	2026-12-18	Rock Drill hints, bolt costs and removal messages now appear in English.
 ManualRockBolts	1.1.1	2026-12-18	First public release. Use Z to select rock bolts. Install or remove bolts on walls and ceilings with compressed air. Installation costs $20 and removal refunds $20.
+NpcRefuel	1.0.2	2026-12-18	The NPC-operated TBM now orders cooling water at 360 L or less, even with a full diesel tank. Delivery takes 30 game seconds and costs $150 plus any diesel needed.
 NpcRefuel	1.0.1	2026-12-18	Translated fuel service messages and the low balance warning into English.
 NpcRefuel	1.0.0	2026-12-18	First public release. Eligible NPC vehicles request fuel at 12% or less. The service uses your fuel tank when nearby and charges normal prices.
+RoadheaderOperator	0.11.3	2026-12-18	With NPC mode enabled, the TBM now starts after loading a save as soon as it has power and grip. The Roadheader can finish a short turn near the map edge when there is enough clearance. Bridge and track checks still apply.
 RoadheaderOperator	0.11.1	2026-12-18	Operator alerts, rail warnings and levelling controls now appear in English.
 RoadheaderOperator	0.11.0	2026-12-18	First public release. Includes NPC drilling, automatic rail extension, Rescue pauses, expanded crews and terrain levelling. Edge steering is experimental. Money Trainer is a separate download.
 StatusLights	1.0.1	2026-12-18	First public release. Signal towers show activity, blockages and power loss on machines, belts and Bucket Elevators.

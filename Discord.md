@@ -8,7 +8,7 @@ I've been making a few mods to make solo mining a bit easier. Here's what I've g
 • **Status Lights** – Spot idle, blocked or unpowered machines and belts at a glance.
 • **Roadheader Operator** – Let the Roadheader and TBM keep digging when you get out. Includes automatic rail extension, larger work orders, up to 32 crew, and terrain levelling.
 • **Manual Rock Bolts** – Use the Rock Drill to install or remove wall and ceiling anchors.
-• **NPC Refuel** – Automatically request fuel for NPC vehicles running low.
+• **NPC Refuel** – Automatically request fuel for NPC vehicles and cooling water for the NPC-operated TBM.
 • **Train Driver** – Adds a visible driver to automatic trains.
 • **Train Routes** – Choose which machine each train serves and where it unloads.
 • **Money Trainer** – Add or remove funds with F10.

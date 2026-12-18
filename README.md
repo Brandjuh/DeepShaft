@@ -48,7 +48,11 @@ All eleven mods use English for their own interface and alerts. Names and messag
 | Money Trainer | **F10** opens the money controls. |
 | Workbench | Toggle **No Materials** in the Workbench. Closing the menu resets the option. |
 
-NPC Refuel, Train Driver, Status Lights and Elevator Belt Fix work automatically.
+With NPC mode enabled, a placed TBM can start from standstill after loading a solo save. It waits for power and grip. Turn NPC mode off before saving if you want it to stay parked. Near a map edge, the Roadheader checks the space needed to finish a turn of up to 15 degrees. Bridge and track limits still apply.
+
+NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With Roadheader Operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
+
+Train Driver, Status Lights and Elevator Belt Fix work automatically.
 
 ## Before playing
 
