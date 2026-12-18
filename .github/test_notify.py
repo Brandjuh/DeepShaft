@@ -53,7 +53,15 @@ class AnnouncementTests(unittest.TestCase):
 
     def test_overview(self):
         index = notify.overview(Path("catalog.tsv").read_text("utf-8-sig"), "v1.3.1")
-        self.assertIn("Build Grid", index["embeds"][0]["description"])
+        body = index["embeds"][0]["description"]
+        for item in ("Back up your saves", "DeepShaftManager.exe", "Install BepInEx",
+                     "Disable", "Remove", "Update all", "Update & restart", "Changelog"):
+            self.assertIn(item, body)
+        for row in Path("catalog.tsv").read_text("utf-8-sig").splitlines():
+            if row:
+                _, version, title, _, _ = row.split("\t")
+                self.assertIn(f"**{title}** `v{version}`", body)
+        self.assertLessEqual(len(body), 4000)
         mid = "123456789012345678"
         hook = {"channel_id": mid, "guild_id": mid}
         saved = dict(index, channel_id=mid, edited_timestamp="now")

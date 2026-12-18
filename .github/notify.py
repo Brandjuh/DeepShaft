@@ -94,11 +94,28 @@ def overview(catalog, tag, test=False):
     lines = [f"**{name}** `v{version}`\n{info}" for _, version, name, info, _ in rows]
     if not lines:
         raise ValueError("Empty catalog")
-    intro = f"[Download Mod Manager {tag}]({BASE}/releases/latest)  •  [Mod changelog]({BASE}/blob/main/changes.tsv)"
+    intro = (
+        "I built this unofficial Windows manager for solo Deep Shaft players. "
+        "Pick the mods you want, switch them on or off, and check what changed before updating.\n\n"
+        f"[Download Mod Manager {tag}]({BASE}/releases/latest/download/DeepShaft-Mod-Manager.zip)"
+        f"  •  [Setup guide]({BASE}#getting-started)  •  [Release notes]({BASE}/releases)\n\n"
+        "**Getting started**\n"
+        "1. Back up your saves, close Deep Shaft and extract the ZIP.\n"
+        "2. Run `DeepShaftManager.exe` and select `DeepShaft.exe` in your Steam library.\n"
+        "3. Click **Install BepInEx** if needed. Select a mod, click **Install**, then launch through Steam.\n\n"
+        "**Managing mods**\n"
+        "Use **Disable** to keep a mod installed for later or **Remove** to move its file to a backup. "
+        "Keep a separate save backup, especially before removing mods that change your world.\n\n"
+        "**Keeping things up to date**\n"
+        "The manager checks for updates on startup. Close the game and click **Update all** to update installed mods. "
+        "Disabled mods stay disabled. Select a mod and click **Changelog** for its history. "
+        "Use **Update & restart** to update the manager itself.\n\n"
+        f"**Available mods ({len(rows)})**"
+    )
     description = intro + "\n\n" + "\n\n".join(lines)
     if len(description) > 4000:
         raise ValueError("Catalog exceeds one embed")
-    title = ("[TEST] " if test else "") + f"Deep Shaft Mods • {len(rows)} available"
+    title = ("[TEST] " if test else "") + f"Deep Shaft Mod Manager {tag}"
     data = message(title, description, BASE)
     data["embeds"][0]["timestamp"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return data
