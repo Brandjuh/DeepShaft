@@ -11,5 +11,6 @@ MoneyTrainer	1.0.0	Money Trainer	Optional cheat. Press F10 to add or subtract fu
 Workbench	1.0.2	Workbench	Optional cheat. Craft without ingredients until the Workbench closes. Time and power still apply.
 FlyNoClip	1.0.0	Native Flight (Fly / Noclip)	Solo only. F6 toggles flight on foot. WASD to move, Space to rise, Ctrl to descend, Shift to boost. Scroll to adjust speed.
 Huge	1.0.0	Huge Open Pit (Experimental)	Test version. Choose New Game > HUGE OPEN PIT > Start for a 4,352 x 4,352 m claim. Use a separate save and back up your worlds first.
-ShaftSinking	0.4.2	Shaft Sinking (Experimental)	Solo test version. Back up your save. Press F5 at the headframe to plan stations or continue a shaft. Ten-second alerts explain stops and automatic recovery.
+ShaftSinking	0.6.0	Shaft Sinking (Experimental)	Solo. Back up your save. Press F5 at the headframe to plan stations. Free diggers clear station exits and small Cargo Skip obstructions automatically.
 MegaPowerReel	1.0.0	Mega Power Reel	Press B, select Cable reel (electric machines) and scroll to 5,000 m. Costs $85,000. All four standard lengths remain available.
+DumperLift	0.2.1	Mini Dumper Lift Transport (Experimental)	Solo. Drive into the passenger cage and stop in the middle. Page Up / Page Down select a floor. Enter starts the ride. Works independently of Shaft Sinking.

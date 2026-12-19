@@ -46,6 +46,7 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
 | [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
+| [Mini Dumper Lift Transport (Experimental)](#mini-dumper-lift-transport-experimental) | Drive into the passenger cage. **Page Up / Page Down** select a floor. **Enter** starts the trip. |
 | Mega Power Reel | Press **B**, select **Cable reel (electric machines)** and scroll to **5,000 m**. The reel costs **$85,000**. |
 | Native Flight (Fly / Noclip) | Press **F6** on foot to toggle flight. Move with **WASD**, rise with **Space** and descend with **Ctrl**. Hold **Shift** to boost. Use the **scroll wheel** to change speed. |
 | Money Trainer | **F10** opens the money controls. |
@@ -91,7 +92,7 @@ Available diggers use a free, powered cage when possible and can relocate if it 
 
 Excavated material sells automatically. Crew wages, fill and station costs apply. If work stops, check for free diggers, sufficient funds, company level 4 for stations and a clear station floor. If water reaches 30 cm at the work point, install and power a pump. The crew retries when the water recedes.
 
-Local automated tests covered new and resumed jobs, station placement and keeping both Skip positions intact. The menu and animations still need visual testing. Rotated headframes and very deep shafts need more testing.
+Local automated tests covered new and resumed jobs, station placement and Cargo Skip clearance. The menu and animations still need visual testing. Rotated headframes and very deep shafts need more testing.
 
 ## Huge Open Pit (Experimental)
 
@@ -100,6 +101,14 @@ Local automated tests covered new and resumed jobs, station placement and keepin
 The preset unlocks the built-in Huge map size. Each new world has a 4,352 × 4,352 m claim, a camp, a terraced open pit about 96 m deep, caves and water. The core stays at 1,550 m. Existing maps keep their original size.
 
 A local headless test generated, saved and reloaded a world with the same seed and dimensions. The menu button still needs visual testing. Long-term stability and performance on other PCs are unverified.
+
+Free diggers trim one extra metre beyond new and existing station exits. Fill low spots yourself. The crew also removes small terrain remnants blocking a powered Cargo Skip and its active Measuring Pocket. Normal wages apply. Work waits for drainage, obstacles or dense layers and retries automatically. A manual shaft pause suspends clearance. A solo save test confirmed a full cycle from a pocket at 268.63 m to the surface conveyor.
+
+## Mini Dumper Lift Transport (Experimental)
+
+Back up your save before testing. This solo mod works independently of Shaft Sinking. Wait for the passenger lift doors to open. Drive straight in, lower the bed and stop in the middle. If the doorway warning stays on, adjust your position.
+
+Use **Page Up / Page Down** to choose a reachable station or the surface and **Enter** to travel. Wait until the lift stops before pressing **E** to exit. You can also park the dumper in the cage and use the normal lift controls. The tracks bridge small sill gaps when the outer edge has support within 45 cm of the floor. Repair deeper holes yourself. Move the dumper off the lift before disabling this mod.
 
 ## Mega Power Reel
 
