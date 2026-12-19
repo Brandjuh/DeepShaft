@@ -75,6 +75,20 @@ class AnnouncementTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 notify.publish("mock", index, index, mid)
             self.assertEqual(send.call_count, 2)
+        for update in (notify.manager("v1.3.2", "New manager notes"),
+                       notify.grouped([notify.message("Mod v2", "New mod notes", notify.BASE)]),
+                       notify.manager("v1.3.2", "New notes" * 400)):
+            link = f"https://discord.com/channels/{mid}/{mid}/{mid}"
+            reply = {"channel_id": mid, "id": "456", "content": link}
+            with patch("notify.discord", side_effect=[hook, {}, saved, reply]) as send:
+                notify.publish("mock", index, update, mid)
+                payload = send.call_args.args[2]
+                self.assertNotIn("embeds", payload)
+                self.assertIn("New", payload["content"])
+                self.assertIn(link, payload["content"])
+                self.assertLessEqual(len(payload["content"]), 2000)
+                self.assertEqual(payload["allowed_mentions"]["parse"], [])
+                self.assertNotIn("New manager notes", body)
         with patch.dict("notify.os.environ", {"OVERVIEW_ID": ""}), patch("notify.sys.argv", ["x", "mods"]), patch("notify.discord") as send:
             notify.main()
             send.assert_not_called()

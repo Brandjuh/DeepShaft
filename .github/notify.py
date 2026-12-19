@@ -159,10 +159,18 @@ def publish(url, index, update, mid, initialize=False):
     if update:
         link = f"https://discord.com/channels/{guild}/{channel}/{mid}"
         announcement = update["embeds"][0]
-        announcement["description"] += f"\n\n[View all mods and versions]({link})"
-        result = discord(url, "POST", update)
+        heading = "**" + announcement["title"] + "**\n"
+        ending = f"\n\n[View all mods and versions]({link})"
+        body = announcement["description"]
+        fallback = f"...\n[Full changelog]({announcement['url']})"
+        limit = 2000 - len(heading + ending)
+        if len(body.encode("utf-16-le")) // 2 > limit:
+            body = body.encode("utf-16-le")[:2 * (limit - len(fallback))].decode("utf-16-le", "ignore") + fallback
+        payload = {"content": heading + body + ending, "allowed_mentions": {"parse": []},
+                   "flags": 4}
+        result = discord(url, "POST", payload)
         if (result["channel_id"] != channel or result["id"] == mid or
-                link not in result["embeds"][0]["description"]):
+                link not in result["content"]):
             raise SystemExit("Check the update link in Discord.")
         print("Verified separate announcement and overview link:", announcement["title"])
 
