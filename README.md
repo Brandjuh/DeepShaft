@@ -46,6 +46,7 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
 | [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
+| Mega Power Reel | Press **B**, select **Cable reel (electric machines)** and scroll to **5,000 m**. The reel costs **$85,000**. |
 | Native Flight (Fly / Noclip) | Press **F6** on foot to toggle flight. Move with **WASD**, rise with **Space** and descend with **Ctrl**. Hold **Shift** to boost. Use the **scroll wheel** to change speed. |
 | Money Trainer | **F10** opens the money controls. |
 | Workbench | Toggle **No Materials** in the Workbench. Closing the menu resets the option. |
@@ -91,6 +92,10 @@ Local automated tests covered new and resumed jobs, station placement and keepin
 The preset unlocks the built-in Huge map size. Each new world has a 4,352 × 4,352 m claim, a camp, a terraced open pit about 96 m deep, caves and water. The core stays at 1,550 m. Existing maps keep their original size.
 
 A local headless test generated, saved and reloaded a world with the same seed and dimensions. The menu button still needs visual testing. Long-term stability and performance on other PCs are unverified.
+
+## Mega Power Reel
+
+Scroll past 1,000 m to select **Mega Power Reel**. The preview uses the same model as the 1 km reel. Check the length before placing it. Connect power and press **E** at the reel to connect your machine as usual. The game measures horizontal distance. All four standard sizes remain available. Keep the mod enabled for the correct resale value of 5 km reels.
 
 ## Before playing
 
