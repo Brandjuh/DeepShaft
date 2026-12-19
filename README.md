@@ -77,6 +77,14 @@ Train Driver, Status Lights and Elevator Belt Fix work automatically.
 
 Spacing starts at the headframe. The first station must be at least 4 m down. Leave at least 3 m between stations. The planner skips conflicts with built stations and gives the target depth priority over a nearby interval when possible.
 
+### Continue a shaft
+
+Open **F5** at the headframe. The list shows installed stations and planned stops. Choose **Continue shaft**, enter a deeper target, check the spacing and door direction, then choose **Preview** and **Confirm continuation**. Without a saved interval the defaults are 10 m and Front. The crew starts at the measured floor. Existing stations are skipped without another charge. Confirmed plans and drainage status are saved per headframe. Version 0.3 cannot read new plans.
+
+### Stop notifications
+
+Shaft notifications last 10 seconds. Open **F5** for the cause, depth and next step. **STOPPED** means the crew checks again automatically. Clear the obstruction or meet the requirement and close the menu. **PAUSED** requires **Resume** after a manual pause or technical error. A restart message appears when work actually resumes. If only the final check remains, you get the completion message instead.
+
 ### While the crew works
 
 Available diggers use a free, powered cage when possible and can relocate if it is unavailable. They need no excavation machines. They dig the **passenger shaft** and a small pad for each station. You dig the connecting galleries. The game handles the separate Skip compartment when you place the Skip Hoist and Measuring Pocket.
