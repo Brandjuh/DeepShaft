@@ -79,14 +79,17 @@ class AnnouncementTests(unittest.TestCase):
                        notify.grouped([notify.message("Mod v2", "New mod notes", notify.BASE)]),
                        notify.manager("v1.3.2", "New notes" * 400)):
             link = f"https://discord.com/channels/{mid}/{mid}/{mid}"
-            reply = {"channel_id": mid, "id": "456", "content": link}
+            reply = dict(notify.announcement_embed(update, link), channel_id=mid, id="456")
             with patch("notify.discord", side_effect=[hook, {}, saved, reply]) as send:
                 notify.publish("mock", index, update, mid)
                 payload = send.call_args.args[2]
-                self.assertNotIn("embeds", payload)
-                self.assertIn("New", payload["content"])
-                self.assertIn(link, payload["content"])
-                self.assertLessEqual(len(payload["content"]), 2000)
+                self.assertNotIn("content", payload)
+                card = payload["embeds"][0]
+                self.assertEqual(card["color"], 0xFFAC4E)
+                self.assertIn("logo.png", card["thumbnail"]["url"])
+                self.assertIn("New", card["description"])
+                self.assertIn(link, card["description"])
+                self.assertLessEqual(len(card["description"]), 4096)
                 self.assertEqual(payload["allowed_mentions"]["parse"], [])
                 self.assertNotIn("New manager notes", body)
         with patch.dict("notify.os.environ", {"OVERVIEW_ID": ""}), patch("notify.sys.argv", ["x", "mods"]), patch("notify.discord") as send:

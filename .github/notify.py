@@ -161,21 +161,33 @@ def publish(url, index, update, mid, initialize=False):
     print("Verified edited overview:", embed["title"])
     if update:
         link = f"https://discord.com/channels/{guild}/{channel}/{mid}"
-        announcement = update["embeds"][0]
-        heading = "**" + announcement["title"] + "**\n"
-        ending = f"\n\n[View all mods and versions]({link})"
-        body = announcement["description"]
-        fallback = f"...\n[Full changelog]({announcement['url']})"
-        limit = 2000 - len(heading + ending)
-        if len(body.encode("utf-16-le")) // 2 > limit:
-            body = body.encode("utf-16-le")[:2 * (limit - len(fallback))].decode("utf-16-le", "ignore") + fallback
-        payload = {"content": heading + body + ending, "allowed_mentions": {"parse": []},
-                   "flags": 4}
+        payload = announcement_embed(update, link)
         result = discord(url, "POST", payload)
-        if (result["channel_id"] != channel or result["id"] == mid or
-                link not in result["content"]):
-            raise SystemExit("Check the update link in Discord.")
-        print("Verified separate announcement and overview link:", announcement["title"])
+        if result["id"] == mid:
+            raise SystemExit("Unexpected overview ID.")
+        verify_announcement(result, channel, payload)
+        print("Verified separate announcement:", result["id"])
+
+
+def announcement_embed(update, link):
+    embed = dict(update["embeds"][0])
+    embed["thumbnail"] = {"url": "https://raw.githubusercontent.com/Brandjuh/DeepShaft/main/.github/logo.png"}
+    ending = f"\n\n[View all mods and versions]({link})"
+    body = embed["description"]
+    limit = 4096 - len(ending)
+    if len(body.encode("utf-16-le")) // 2 > limit:
+        more = f"...\n[Full changelog]({embed['url']})"
+        body = body.encode("utf-16-le")[:2 * (limit - len(more))].decode("utf-16-le", "ignore") + more
+    embed["description"] = body + ending
+    return {"embeds": [embed], "allowed_mentions": {"parse": []}}
+
+
+def verify_announcement(result, channel, payload):
+    actual = (result.get("embeds") or [{}])[0]
+    expected = payload["embeds"][0]
+    if (result["channel_id"] != channel or result.get("content") or result.get("flags", 0) & 4
+            or any(actual.get(k) != expected[k] for k in ("title", "description", "color"))):
+        raise SystemExit("Check the Discord announcement before retrying.")
 
 
 def main():
