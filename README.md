@@ -47,6 +47,7 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
 | [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
 | [Mini Dumper Lift Transport (Experimental)](#mini-dumper-lift-transport-experimental) | Drive into the passenger cage. **Page Up / Page Down** select a floor. **Enter** starts the trip. |
+| [Mini Dumper Pocket Unloading](#mini-dumper-pocket-unloading) | Wait for the Measuring Pocket prompt, then left-click or press **Space** to unload. |
 | Mega Power Reel | Press **B**, select **Cable reel (electric machines)** and scroll to **5,000 m**. The reel costs **$85,000**. |
 | Native Flight (Fly / Noclip) | Press **F6** on foot to toggle flight. Move with **WASD**, rise with **Space** and descend with **Ctrl**. Hold **Shift** to boost. Use the **scroll wheel** to change speed. |
 | Money Trainer | **F10** opens the money controls. |
@@ -109,6 +110,14 @@ Free diggers trim one extra metre beyond new and existing station exits. Fill lo
 Back up your save before testing. This solo mod works independently of Shaft Sinking. Wait for the passenger lift doors to open. Drive straight in, lower the bed and stop in the middle. If the doorway warning stays on, adjust your position.
 
 Use **Page Up / Page Down** to choose a reachable station or the surface and **Enter** to travel. Wait until the lift stops before pressing **E** to exit. You can also park the dumper in the cage and use the normal lift controls. The tracks bridge small sill gaps when the outer edge has support within 45 cm of the floor. Repair deeper holes yourself. Move the dumper off the lift before disabling this mod.
+
+## Mini Dumper Pocket Unloading
+
+This standalone solo mod works with or without Mini Dumper Lift Transport. Fully restart the game after installation.
+
+Face the front of a loaded Mini Dumper towards the dark rectangular opening on the Measuring Pocket. Move closer until you see **Measuring Pocket** and its current contents and capacity. Stop, **left-click** or press **Space**, and stay seated until the bed comes down. Without the prompt, normal tipping rules apply and the load can spill onto the ground.
+
+Whole ore pieces go in first, followed by loose material. Anything that does not fit stays in the bed. The Cargo Skip handles onward transport as usual.
 
 ## Mega Power Reel
 
