@@ -45,6 +45,7 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Roadheader Operator | Start automatic digging and press **F8** before leaving the cab. **F9** toggles track extension. |
 | Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
+| [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
 | Native Flight (Fly / Noclip) | Press **F6** on foot to toggle flight. Move with **WASD**, rise with **Space** and descend with **Ctrl**. Hold **Shift** to boost. Use the **scroll wheel** to change speed. |
 | Money Trainer | **F10** opens the money controls. |
 | Workbench | Toggle **No Materials** in the Workbench. Closing the menu resets the option. |
@@ -54,6 +55,34 @@ With NPC mode enabled, a placed TBM can start from standstill after loading a so
 NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With Roadheader Operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
 
 Train Driver, Status Lights and Elevator Belt Fix work automatically.
+
+## Shaft Sinking (Experimental)
+
+**Single-player test version for Deep Shaft 0.4.6. Back up your saves and try a separate world first.** Digging, purchases and station placements remain in the world after you cancel a job or remove the mod. In sandbox mode, F5 can also spawn a dozer.
+
+### Starting a shaft
+
+1. Close the game. In the mod manager, click **Refresh**, select **Shaft Sinking (Experimental)** and click **Install**. No other gameplay mod is required.
+2. Launch the game. Stand on foot beside the surface headframe or winding house. Press **F5** when the Shaft Sinking prompt appears.
+3. Enter **Target depth** in whole metres below the headframe. This is the final depth, even if part of the shaft is already open.
+4. Plan stations as described below, or leave the list empty to dig just the passenger shaft. **Repair shallow wall holes** buys fill automatically. Large gaps and open galleries are left alone.
+5. Review the list and click **Start shaft sinking**. Return to the headframe and press **F5** to check progress, pause, resume or cancel. Keep the mod enabled when saving and reloading an unfinished job.
+
+### Planning stations
+
+- **One at a time** — Enter the station depth, choose **Front** or **Back** relative to the headframe, then click **Add station**.
+- **Regular intervals** — Click **Single / Every X m**, enter the spacing and choose a door pattern. **Front / Back** and **Back / Front** alternate the doors, starting with the first side listed. Click **Replace plan** to replace the draft. Existing stations stay in place and are not charged again.
+- **Example** — Set a target of **125 m** and an interval of **50 m**. With **Front / Back**, the planned doors are at **50 m front**, **100 m back** and **125 m front**, provided the locations are clear. You can change the side on any row or click **Remove** before starting.
+
+Spacing starts at the headframe. The first station must be at least 4 m down. Leave at least 3 m between stations. The planner skips conflicts with built stations and gives the target depth priority over a nearby interval when possible.
+
+### While the crew works
+
+Available diggers use a free, powered cage when possible and can relocate if it is unavailable. They need no excavation machines. They dig the **passenger shaft** and a small pad for each station. You dig the connecting galleries. The game handles the separate Skip compartment when you place the Skip Hoist and Measuring Pocket.
+
+Excavated material sells automatically. Crew wages, fill and station costs apply. If work stops, check for free diggers, sufficient funds, company level 4 for stations and a clear station floor. If water reaches 30 cm at the work point, install and power a pump. The crew retries when the water recedes.
+
+Local automated tests covered new and resumed jobs, station placement and keeping both Skip positions intact. The menu and animations still need visual testing. Rotated headframes and very deep shafts need more testing.
 
 ## Huge Open Pit (Experimental)
 
