@@ -44,6 +44,7 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Manual Rock Bolts | Use **Z** with the Rock Drill to select **Rock bolts**. Hold left click to install or right click to remove. Both need compressed air. |
 | Roadheader Operator | Start automatic digging and press **F8** before leaving the cab. **F9** toggles track extension. |
 | Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
+| [Tablet Manager (Experimental)](#tablet-manager-experimental) | Press **M** on foot and select **MODS**. Install the mods you want to control separately. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
 | [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
 | [Kibble Tools](#kibble-tools) | Solo. Press Space to stop the Kibble, then use your hand tools normally. W/S moves the Kibble and locks tools again. E exits when safe. |
@@ -63,6 +64,31 @@ With NPC mode enabled, a placed TBM can start from standstill after loading a so
 NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With Roadheader Operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
 
 Train Driver, Status Lights and Elevator Belt Fix work automatically.
+
+## Tablet Manager (Experimental)
+
+For solo play. Install Tablet Manager alongside one or more of the three mods below. Back up your save before removing stations.
+
+Open the mine tablet on foot (default M), then select MODS. Use Tab or Shift+Tab to cycle through pages.
+- Roadheader Operator: toggle the Roadheader or TBM NPC independently. The Roadheader needs an automatic work plan. Enabling its NPC also enables Auto rails. Switch rails off separately. The TBM waits for normal starting conditions.
+- Train Routes: Select Manage routes to edit loading points and Dump Stations on the tablet. Shift + F6 still opens the original overview outside the tablet.
+- Shaft Sinking: Next cycles through headframes in key order. Check the coordinates, depth and job status before using Manage shaft. Manage shaft opens the full editor on the tablet. F5 at the headframe still opens the original menu.
+
+The existing shortcuts still work. Restart the game after adding the plugin. Missing integrations have no control buttons. Tested with Roadheader Operator 0.12.0, Train Routes 1.0.1 and Shaft Sinking 0.6.0.
+
+### Manage routes
+Click Load at to cycle between Game default, TBM and Roadheader (via the Bridge Conveyor). Click Unload at to cycle through Dump Stations and Game default. Match stations by coordinates. Y is world height. Previous and Next appear when more than three locomotives are available.
+
+Changes save immediately for that train and save slot. Reset clears both choices for one train. A coupled train finishes loading first. If a target is missing or unreachable, the game chooses a fallback. Enable automatic mode in the cab.
+
+### Manage shaft
+Use the station list on the right to review installed and planned stops by depth. Previous, Next, First and Last change pages. Check the headframe coordinates at the top.
+
+For an active job, review the depth, current stop reason, suggested action, costs and sales. Pause or resume work, or confirm cancellation to keep the excavated shaft and installed stations.
+
+For a new job, tap Target and use the keypad to enter whole metres. Single mode adds individual stations. Interval mode counts from the headframe and includes the end depth where possible. Cycle Front, Back, Front / Back or Back / Front, then Preview. Preview replaces the draft stops. Adjust individual sides or remove stops before starting. Continue shaft plans below the existing excavation. Reset or leaving the editor discards an unstarted draft.
+
+Remove opens a confirmation with depth, side and refund. Keep cancels. Installed stations use the normal demolition refund. Planned stops have no refund. A moving or nearby cage, people, equipment and obstructions can block removal. Removing a station also takes it out of the current plan. A newly generated plan can include that depth again. Demolition does not fill the shaft or repair the opening. Back up saves before demolition.
 
 ## Shaft Sinking (Experimental)
 
