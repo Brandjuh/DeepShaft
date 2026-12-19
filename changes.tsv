@@ -9,6 +9,7 @@ ManualRockBolts	1.1.1	2026-12-18	First public release. Use Z to select rock bolt
 NpcRefuel	1.0.2	2026-12-18	The NPC-operated TBM now orders cooling water at 360 L or less, even with a full diesel tank. Delivery takes 30 game seconds and costs $150 plus any diesel needed.
 NpcRefuel	1.0.1	2026-12-18	Translated fuel service messages and the low balance warning into English.
 NpcRefuel	1.0.0	2026-12-18	First public release. Eligible NPC vehicles request fuel at 12% or less. The service uses your fuel tank when nearby and charges normal prices.
+RoadheaderOperator	0.12.0	2026-12-19	In solo play, automatic rail laying now looks up to 100 m ahead to reduce zigzags and prepare for map-edge turns. The Bridge Conveyor follows its own track instead of taking the TBM heading. Existing rails stay unchanged. Experimental.
 RoadheaderOperator	0.11.3	2026-12-18	With NPC mode enabled, the TBM now starts after loading a save as soon as it has power and grip. The Roadheader can finish a short turn near the map edge when there is enough clearance. Bridge and track checks still apply.
 RoadheaderOperator	0.11.1	2026-12-18	Operator alerts, rail warnings and levelling controls now appear in English.
 RoadheaderOperator	0.11.0	2026-12-18	First public release. Includes NPC drilling, automatic rail extension, Rescue pauses, expanded crews and terrain levelling. Edge steering is experimental. Money Trainer is a separate download.

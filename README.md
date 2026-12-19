@@ -55,6 +55,8 @@ All mods use English for their own interface and alerts. Names and messages supp
 
 With NPC mode enabled, a placed TBM can start from standstill after loading a solo save. It waits for power and grip. Turn NPC mode off before saving if you want it to stay parked. Near a map edge, the Roadheader checks the space needed to finish a turn of up to 15 degrees. Bridge and track limits still apply.
 
+**Experimental predictive rails (solo)** look up to 100 m ahead for map-edge turns. Enable rail mode and automatic track laying on the NPC TBM. For the Roadheader, connect and power the Bridge Conveyor and enable **F9**. The bridge follows its own track. Existing rails and manual placement are unchanged. Nearby parallel tracks may need manual alignment.
+
 NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With Roadheader Operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
 
 Train Driver, Status Lights and Elevator Belt Fix work automatically.
