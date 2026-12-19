@@ -114,6 +114,9 @@ def overview(catalog, tag, test=False):
     )
     description = intro + "\n\n" + "\n\n".join(lines)
     if len(description) > 4000:
+        names = [f"**{name}** `v{version}`" for _, version, name, _, _ in rows]
+        description = intro + f"\n[Mod descriptions and controls]({BASE}#readme)\n\n" + "\n".join(names)
+    if len(description) > 4000:
         raise ValueError("Catalog exceeds one embed")
     title = ("[TEST] " if test else "") + f"Deep Shaft Mod Manager {tag}"
     data = message(title, description, BASE)

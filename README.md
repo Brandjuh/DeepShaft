@@ -46,6 +46,9 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
 | [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
+| [Kibble Tools](#kibble-tools) | Solo. Press Space to stop the Kibble, then use your hand tools normally. W/S moves the Kibble and locks tools again. E exits when safe. |
+| [Headframe Lift Stop](#headframe-lift-stop) | Solo. On foot in the passenger cage, press End to stop. Page Up/Down changes depth by 1 m, Shift by 10 m or Ctrl by 0.1 m. Enter starts travel. |
+| [Museum Sales](#museum-sales) | Solo. Automatically records intact finds, delivers matching museum orders first and sells the rest. No key required. Existing stock is untouched. |
 | [Mini Dumper Lift Transport (Experimental)](#mini-dumper-lift-transport-experimental) | Drive into the passenger cage. **Page Up / Page Down** select a floor. **Enter** starts the trip. |
 | [Mini Dumper Pocket Unloading](#mini-dumper-pocket-unloading) | Wait for the Measuring Pocket prompt, then left-click or press **Space** to unload. |
 | Mega Power Reel | Press **B**, select **Cable reel (electric machines)** and scroll to **5,000 m**. The reel costs **$85,000**. |
@@ -106,6 +109,15 @@ The preset unlocks the built-in Huge map size. Each new world has a 4,352 × 4,3
 A local headless test generated, saved and reloaded a world with the same seed and dimensions. The menu button still needs visual testing. Long-term stability and performance on other PCs are unverified.
 
 Free diggers trim one extra metre beyond new and existing station exits. Fill low spots yourself. The crew also removes small terrain remnants blocking a powered Cargo Skip and its active Measuring Pocket. Normal wages apply. Work waits for drainage, obstacles or dense layers and retries automatically. A manual shaft pause suspends clearance. A solo save test confirmed a full cycle from a pocket at 268.63 m to the surface conveyor.
+
+## Kibble Tools
+Stop the Kibble with Space. Select and use a hand tool as usual. Tool controls lock again when the Kibble moves. Normal reach, consumables, tool ownership and air requirements apply. W/S and E remain ride controls.
+
+## Headframe Lift Stop
+Stand inside the passenger cage on foot. Press End during closing or travel to stop at the current depth. Page Down increases depth, Page Up decreases it. Each press changes the target by 1 m, Shift changes it by 10 m and Ctrl by 0.1 m. Press Enter to travel. Depth is measured from the headframe. Existing power, shaft and water limits apply. An intermediate stop does not build a station or open a gate in solid rock.
+
+## Museum Sales
+New intact finds retain their notebook records. A matching museum contract receives the item first. Otherwise you receive the normal spare price, including for the first intact find. Damaged items earn the damaged price and do not unlock an intact notebook entry. Existing stock is left alone. No key required.
 
 ## Mini Dumper Lift Transport (Experimental)
 
