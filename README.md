@@ -1,5 +1,7 @@
 # Deep Shaft Mod Manager
 
+**Deep Shaft 0.5.0 upgrade:** Back up your save and close the game. Manually remove `BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll` from the game folder. **Update all** only updates installed catalog mods. Install the replacements you need separately before loading your world. Keep Advanced Crew for extra crew and Advanced Grading for unfinished levelling jobs.
+
 An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 
 [Download the Windows manager](https://github.com/Brandjuh/DeepShaft/releases/latest/download/DeepShaft-Mod-Manager.zip) · [Mod list](Discord.md)
@@ -40,10 +42,13 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Mod | How to use it |
 |---|---|
 | Belt Height | **H** switches between **World height** and **Above ground**. **Page Up / Down** adjusts height. **Home** restores automatic routing. |
-| Build Grid | **F11** toggles the grid and snapping. |
+| Build Grid | **Shift + G** toggles the 0.471 m grid. **G** controls the official grid. |
 | Manual Rock Bolts | Use **Z** with the Rock Drill to select **Rock bolts**. Hold left click to install or right click to remove. Both need compressed air. |
-| Roadheader Operator | Start automatic digging and press **F8** before leaving the cab. **F9** toggles track extension. |
-| Terrain levelling in Roadheader Operator | In **Work Orders & Crew**, open an area order and select **Level Area**. Choose **World height** or **Pick point**, then **Preview**. |
+| Advanced Machine Automation | Solo. Remove BrandjuhNL.RoadheaderOperator.dll first. Use O in the cab for the native operator. Adds experimental map-edge turns and safety checks. |
+| Rail Automation Plus | Solo. Remove the old Roadheader Operator DLL first. F9 toggles Bridge Conveyor rail extension. Uses the game's rail planner. |
+| Advanced Crew | Solo. Remove the old Roadheader Operator DLL first. Crew capacity grows to 32. Areas up to 40,000 m² and galleries up to 600 m. |
+| Advanced Grading | Solo. Remove the old Roadheader Operator DLL first. Install before loading saves with unfinished legacy levelling jobs. New jobs use the game menu. |
+
 | [Tablet Manager (Experimental)](#tablet-manager-experimental) | Press **M** on foot and select **MODS**. Install the mods you want to control separately. |
 | Train Routes | Press **Shift + F6**, then choose **Load at** and **Unload at** for each train. |
 | [Shaft Sinking (Experimental)](#shaft-sinking-experimental) | Press **F5** on foot at the headframe to plan the passenger shaft and stations. |
@@ -57,11 +62,11 @@ All mods use English for their own interface and alerts. Names and messages supp
 | Money Trainer | **F10** opens the money controls. |
 | Workbench | Toggle **No Materials** in the Workbench. Closing the menu resets the option. |
 
-With NPC mode enabled, a placed TBM can start from standstill after loading a solo save. It waits for power and grip. Turn NPC mode off before saving if you want it to stay parked. Near a map edge, the Roadheader checks the space needed to finish a turn of up to 15 degrees. Bridge and track limits still apply.
+Use **O** in the cab to assign the official operator. Advanced Machine Automation checks turning space and the loading connection near the map edge. Watch the first turn and take over if necessary.
 
-**Experimental predictive rails (solo)** look up to 100 m ahead for map-edge turns. Enable rail mode and automatic track laying on the NPC TBM. For the Roadheader, connect and power the Bridge Conveyor and enable **F9**. The bridge follows its own track. Existing rails and manual placement are unchanged. Nearby parallel tracks may need manual alignment.
+For the TBM, enable rail mode and automatic track laying. For the Roadheader, connect and power the Bridge Conveyor. With Rail Automation Plus installed, enabling the operator enables bridge extension. Turning off the operator leaves the rail setting unchanged. Press **F9** to change it.
 
-NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With Roadheader Operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
+NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With the official operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
 
 Train Driver, Status Lights and Elevator Belt Fix work automatically.
 
@@ -70,11 +75,11 @@ Train Driver, Status Lights and Elevator Belt Fix work automatically.
 For solo play. Install Tablet Manager alongside one or more of the three mods below. Back up your save before removing stations.
 
 Open the mine tablet on foot (default M), then select MODS. Use Tab or Shift+Tab to cycle through pages.
-- Roadheader Operator: toggle the Roadheader or TBM NPC independently. The Roadheader needs an automatic work plan. Enabling its NPC also enables Auto rails. Switch rails off separately. The TBM waits for normal starting conditions.
+- Rail Automation Plus: toggle bridge rail extension. Check the official driver status here and use O in the cab to change it.
 - Train Routes: Select Manage routes to edit loading points and Dump Stations on the tablet. Shift + F6 still opens the original overview outside the tablet.
 - Shaft Sinking: Next cycles through headframes in key order. Check the coordinates, depth and job status before using Manage shaft. Manage shaft opens the full editor on the tablet. F5 at the headframe still opens the original menu.
 
-The existing shortcuts still work. Restart the game after adding the plugin. Missing integrations have no control buttons. Tested with Roadheader Operator 0.12.0, Train Routes 1.0.1 and Shaft Sinking 0.6.0.
+Restart after installation. Route and shaft controls require their respective mods.
 
 ### Manage routes
 Click Load at to cycle between Game default, TBM and Roadheader (via the Bridge Conveyor). Click Unload at to cycle through Dump Stations and Game default. Match stations by coordinates. Y is world height. Previous and Next appear when more than three locomotives are available.
@@ -92,7 +97,9 @@ Remove opens a confirmation with depth, side and refund. Keep cancels. Installed
 
 ## Shaft Sinking (Experimental)
 
-**Single-player test version for Deep Shaft 0.4.6. Back up your saves and try a separate world first.** Digging, purchases and station placements remain in the world after you cancel a job or remove the mod. In sandbox mode, F5 can also spawn a dozer.
+**Single-player test version for Deep Shaft 0.5.0. Back up your saves and try a separate world first.** Digging, purchases and station placements remain in the world after you cancel a job or remove the mod. In sandbox mode, F5 can also spawn a dozer.
+
+The crew can repair shallow gaps directly outside the station door using paid fill. Loose sand or unsuitable flooring can cause a landing to be skipped after repeated attempts. Check the station list in F5. Water, objects and insufficient funds still pause work.
 
 ### Starting a shaft
 
@@ -167,9 +174,9 @@ Scroll past 1,000 m to select **Mega Power Reel**. The preview uses the same mod
 
 - Reference environment: Windows x64, .NET Framework 4.8, Deep Shaft Steam build 27470053. Game updates can break mods.
 - Native Flight lets you pass through terrain and objects in single-player. You take no damage and use no oxygen in flight. If a wall blocks your exit, flight stays on. Get close to the ground before switching off to avoid fall damage. Saving in flight records your takeoff position. **Shift + F6** still opens Train Routes.
-- Native Flight, Money Trainer and Workbench are optional cheats. Update Roadheader Operator to the latest version before installing the separate trainer.
+- Native Flight, Money Trainer and Workbench are optional cheats.
 - Automatic steering is experimental. The bridge can stop at its swivel limit. Check train power and the unloading route.
-- Removing mods does not undo changes to terrain or money. Saving without Roadheader Operator may discard extra crew and levelling data.
+- Removing mods does not undo terrain or money changes. Keep a backup before saving without Advanced Crew or Advanced Grading.
 - The manager and plugins are unsigned. Only install files from sources you trust.
 
 ## Maintaining the catalog

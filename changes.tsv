@@ -1,3 +1,13 @@
+AdvancedMachineAutomation	1.0.0	2026-12-20	Deep Shaft 0.5.0: Back up your save, close the game and manually remove BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll before playing. Update all will not remove it or install the four replacements. Install each one separately as needed. This mod adds experimental map-edge steering for the official TBM and Roadheader operators. Use O in the cab instead of F8.
+RailAutomationPlus	1.0.0	2026-12-20	Enabling the Roadheader operator also enables bridge rail extension. Press F9 to switch it off separately. Automatic trains can reverse to retry a missed coupling. The TBM still needs its track-laying upgrade.
+AdvancedCrew	1.0.0	2026-12-20	Install before loading a save with extra crew. Raises crew capacity as your company levels up and expands work orders to 40,000 m² or 600 m per gallery.
+AdvancedGrading	1.0.0	2026-12-20	Keeps existing levelling jobs running. Open the original order and choose Legacy Grading to manage one. Create new grading jobs in Work Orders & Crew using the game's own controls.
+BuildGrid	1.0.2	2026-12-20	Updated conveyor connections for 0.5.0. Shift + G now toggles fine snapping. G keeps the official grid and F11 is free for the FPS panel.
+BeltHeight	1.0.2	2026-12-20	Updated belt previews for 0.5.0. H switches between world height and terrain clearance. Use Page Up/Down to adjust or Home to reset.
+TrainRoutes	1.0.2	2026-12-20	Fixed startup on 0.5.0 and connected per-train assignments to the new loading point and Dump Station selection. Shift + F6 opens routes.
+NpcRefuel	1.0.3	2026-12-20	TBM service requests now follow the official operator, including cooling water when the diesel tank is full.
+ShaftSinking	0.6.4	2026-12-20	Improved digging through loose sand and station floor repairs. Repeated sand or floor failures can skip a landing. Water, objects and insufficient funds still pause work. Respects crews on legacy grading jobs.
+TabletManager	0.3.3	2026-12-20	Shows official operator status. Use O in the cab to switch drivers. Bridge rail controls now use Rail Automation Plus. Shaft depth input is capped at the allowed maximum.
 BeltHeight	1.0.1	2026-12-18	Height controls and route warnings now appear in English.
 BeltHeight	1.0.0	2026-12-18	First public release. Build belts at a fixed world height or relative to the terrain. Use H to switch modes and Home to restore automatic placement.
 BuildGrid	1.0.1	2026-12-18	Grid labels and toggle messages now appear in English.
@@ -9,12 +19,6 @@ ManualRockBolts	1.1.1	2026-12-18	First public release. Use Z to select rock bolt
 NpcRefuel	1.0.2	2026-12-18	The NPC-operated TBM now orders cooling water at 360 L or less, even with a full diesel tank. Delivery takes 30 game seconds and costs $150 plus any diesel needed.
 NpcRefuel	1.0.1	2026-12-18	Translated fuel service messages and the low balance warning into English.
 NpcRefuel	1.0.0	2026-12-18	First public release. Eligible NPC vehicles request fuel at 12% or less. The service uses your fuel tank when nearby and charges normal prices.
-RoadheaderOperator	0.12.2	2026-12-20	Removed the local build path from the plugin DLL. No gameplay changes.
-RoadheaderOperator	0.12.1	2026-12-20	In solo play, the TBM now lays rails in smaller slope changes. The Roadheader moves its Bridge Conveyor sooner and requests track extensions before it runs out of reach. Automatic trains that overshoot a loading point can now reverse slowly to reconnect. Rail automation remains experimental.
-RoadheaderOperator	0.12.0	2026-12-19	In solo play, automatic rail laying now looks up to 100 m ahead to reduce zigzags and prepare for map-edge turns. The Bridge Conveyor follows its own track instead of taking the TBM heading. Existing rails stay unchanged. Experimental.
-RoadheaderOperator	0.11.3	2026-12-18	With NPC mode enabled, the TBM now starts after loading a save as soon as it has power and grip. The Roadheader can finish a short turn near the map edge when there is enough clearance. Bridge and track checks still apply.
-RoadheaderOperator	0.11.1	2026-12-18	Operator alerts, rail warnings and levelling controls now appear in English.
-RoadheaderOperator	0.11.0	2026-12-18	First public release. Includes NPC drilling, automatic rail extension, Rescue pauses, expanded crews and terrain levelling. Edge steering is experimental. Money Trainer is a separate download.
 StatusLights	1.0.1	2026-12-18	First public release. Signal towers show activity, blockages and power loss on machines, belts and Bucket Elevators.
 TrainDriver	1.0.0	2026-12-18	First public release. Automatic shuttles show an NPC driver when the cab is empty. The game still handles driving, loading and unloading.
 TrainRoutes	1.0.1	2026-12-18	The train overview, route warnings and save messages now appear in English.
