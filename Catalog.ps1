@@ -1,6 +1,8 @@
 # BrandjuhNL
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
+& python -B .github/check_packages.py
+if ($LASTEXITCODE) {throw 'Package validation failed'}
 $lines = foreach ($line in Get-Content mods.tsv) {
     $id,$version,$title,$details = $line.Split([char]9)
     if ($id -cnotmatch '^[A-Za-z0-9]+$' -or !$title -or !$details -or !$version) {throw "Invalid entry $line"}

@@ -20,3 +20,8 @@ Keep the manager, mods, release notes and announcements in English. Use reposito
 - DISCORD_COMMUNITY_WEBHOOK_URL is the community webhook. Adding it alone does nothing. With approval, run Discord overview setup manually on main with CREATE once. Save the returned numeric message ID as the repository Actions variable DISCORD_OVERVIEW_ID. Never repeat setup to recover an ID. Copy it from the existing post instead.
 - Once activated, a main push changing catalog.tsv edits the overview and sends one combined update for new versions using changes.tsv. Publish DLLs, catalog and notes together. A stable manager tag updates the same overview and announces Release.md after publication. Mentions are disabled.
 - Run python -B .github/test_notify.py before publishing. Failed edits stop delivery. Check the channel before retrying. Do not rotate the webhook to another channel without setting up a new overview.
+
+## Release checks
+Build mod DLLs with dotnet build -c Release --no-incremental -p:DebugType=None. Run Catalog.ps1 with Python 3 installed. The guard checks every package for debug records, common local paths and unexpected files. To enable the local Git check in a fresh checkout, review .githooks/pre-push and run git config --local core.hooksPath .githooks if no other hooks are configured. It checks the outgoing commit, including DLL hashes.
+
+Every push and pull request runs the Windows manager tests, package checks and offline Discord tests. Only the first successful run on a main push with catalog changes can announce updates. A direct main push changes downloads immediately. Use a pull request before merging for pre-publication CI. Game physics and save tests still require a local game installation.

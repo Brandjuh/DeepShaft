@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python -B .github/check_packages.py --pre-push
