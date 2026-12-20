@@ -3,7 +3,7 @@ BuildGrid	1.0.1	Build Grid	F11 toggles a fixed 0.471 m construction grid and pla
 ElevatorBelt	1.0.1	Elevator Belt Fix	Aligns newly placed conveyors with the upper outlet of a Bucket Elevator.	7D4D486A0CE31C1CC2CE6CE9896BC138F1A6C2B1EB0B2BBE809648C95451187E
 ManualRockBolts	1.1.2	Manual Rock Bolts	Z cycles Rock Drill modes. Place or remove anchors with compressed air.	69231373193A7483A403ECF1DFE987D882D4E945A381B0477581D7F26F0A6296
 NpcRefuel	1.0.2	NPC Refuel	Requests fuel at 12% for eligible NPC vehicles and cooling water at 360 L for the NPC-operated TBM.	0A883B53B9D42957784F8AF1845DA602DB6C88AF64F1603B07749F4DBB8D6921
-RoadheaderOperator	0.12.0	Roadheader Operator	F8 automates Roadheader and TBM. F9 controls rails. Includes crew and levelling. Experimental steering and predictive rail laying. Back up saves before removal.	A70111E35CA785418FE059330AFCABD17EA97F7EE09396D40FD9ED967DF916B6
+RoadheaderOperator	0.12.1	Roadheader Operator	F8 automates Roadheader and TBM. F9 controls rails. Includes crew and levelling. Experimental steering and predictive rail laying. Back up saves before removal.	078E81B13A5F4F9ABA31EFDE1EDA31DD71FAD2CB6A8487AC9A22A0D44F110F97
 StatusLights	1.0.1	Status Lights	Adds signal towers for machines, elevators and belts. Amber indicates a wait or blockage.	0F98FADDC56AC3224B7FD4ADC090A1AAB29E466EF62207701F75E9991E790EEA
 TrainDriver	1.0.0	Train Driver	Shows an NPC in the cab of automatic trains. Visual only.	53EB2D46D416991FFCCC1936C327610EC260B7407AFA2E680B8C97DBD9D1B387
 TrainRoutes	1.0.1	Train Routes	Shift + F6 assigns a loading point and Dump Station to each train per save.	B8199FAD9957E430824B4479D85E4D630A9E77AF8C6B26F89411F661EA040B7E
