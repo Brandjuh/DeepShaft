@@ -1,11 +1,11 @@
 AdvancedMachineAutomation	1.0.0	Advanced Machine Automation	Solo. Remove BrandjuhNL.RoadheaderOperator.dll first. Use O in the cab for the native operator. Adds experimental map-edge turns and safety checks.
-RailAutomationPlus	1.0.0	Rail Automation Plus	Solo. Remove the old Roadheader Operator DLL first. F9 toggles Bridge Conveyor rail extension. Uses the game's rail planner.
+RailAutomationPlus	1.0.1	Rail Automation Plus	Solo. Remove the old Roadheader Operator DLL first. F9 toggles Bridge Conveyor rail extension. Uses the game's rail planner.
 AdvancedCrew	1.0.0	Advanced Crew	Solo. Remove the old Roadheader Operator DLL first. Crew capacity grows to 32. Areas up to 40,000 m² and galleries up to 600 m.
 AdvancedGrading	1.0.0	Advanced Grading	Solo. Remove the old Roadheader Operator DLL first. Install before loading saves with unfinished legacy levelling jobs. New jobs use the game menu.
 BuildGrid	1.0.2	Build Grid	Shift + G toggles the 0.471 m construction grid. G controls the official grid.
 BeltHeight	1.0.2	Belt Height	H switches height mode. Page Up / Down adjusts clearance. Home restores automatic placement.
-TrainRoutes	1.0.2	Train Routes	Shift + F6 assigns a loading point and Dump Station to each train per save.
-NpcRefuel	1.0.3	NPC Refuel	Requests fuel for eligible NPC vehicles and cooling water at 360 L for the NPC-operated TBM.
+TrainRoutes	1.0.3	Train Routes	Shift + F6 assigns a loading point and Dump Station to each train per save.
+NpcRefuel	1.0.4	NPC Refuel	Requests fuel for eligible NPC vehicles and cooling water at 360 L for the NPC-operated TBM.
 ShaftSinking	0.6.4	Shaft Sinking (Experimental)	Solo. Back up your save. Press F5 at the headframe to plan the passenger shaft and stations. Free diggers clear exits and small Cargo Skip obstructions.
 TabletManager	0.3.3	Tablet Manager (Experimental)	Solo. Press M on foot and select MODS. Install Rail Automation Plus, Train Routes or Shaft Sinking separately for their controls.
 ElevatorBelt	1.0.1	Elevator Belt Fix	Aligns newly placed conveyors with the upper outlet of a Bucket Elevator.
