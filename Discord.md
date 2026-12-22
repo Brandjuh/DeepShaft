@@ -15,7 +15,6 @@
 • **Train Driver** – Adds a visible driver to automatic trains.
 • **Train Routes** – Choose which machine each train serves and where it unloads.
 • **Shaft Sinking (Experimental)** – Back up your save first. Press **F5** on foot at the headframe, set the target depth, add individual stations or choose **Every X m**, then click **Start shaft sinking**. Use **Continue shaft** to extend an existing shaft. Stop alerts last 10 seconds. Check **F5** for the cause and next step. [How to play](https://github.com/Brandjuh/DeepShaft#shaft-sinking-experimental)
-• **Huge Open Pit (Experimental)** – Choose **New Game > HUGE OPEN PIT > Start** for a 4,352 × 4,352 m claim. Test version. Back up your saves and use a separate world.
 • **Mega Power Reel** – Press **B**, choose **Cable reel (electric machines)** and scroll to **5,000 m** for **$85,000**.
 • **Native Flight (Fly / Noclip)** – Press **F6** on foot to fly through terrain. **WASD** moves, **Space** goes up, **Ctrl** goes down, **Shift** boosts speed and the **scroll wheel** adjusts it.
 • **Money Trainer** – Add or remove funds with F10.

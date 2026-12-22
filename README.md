@@ -133,14 +133,6 @@ Excavated material sells automatically. Crew wages, fill and station costs apply
 
 Local automated tests covered new and resumed jobs, station placement and Cargo Skip clearance. The menu and animations still need visual testing. Rotated headframes and very deep shafts need more testing.
 
-## Huge Open Pit (Experimental)
-
-**Test version. Back up your saves and use a separate world.** Open **New Game**, select **HUGE OPEN PIT**, then edit the name if you like and select **Start**.
-
-The preset unlocks the built-in Huge map size. Each new world has a 4,352 × 4,352 m claim, a camp, a terraced open pit about 96 m deep, caves and water. The core stays at 1,550 m. Existing maps keep their original size.
-
-A local headless test generated, saved and reloaded a world with the same seed and dimensions. The menu button still needs visual testing. Long-term stability and performance on other PCs are unverified.
-
 Free diggers trim one extra metre beyond new and existing station exits. Fill low spots yourself. The crew also removes small terrain remnants blocking a powered Cargo Skip and its active Measuring Pocket. Normal wages apply. Work waits for drainage, obstacles or dense layers and retries automatically. A manual shaft pause suspends clearance. A solo save test confirmed a full cycle from a pocket at 268.63 m to the surface conveyor.
 
 ## Kibble Tools
