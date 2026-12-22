@@ -49,8 +49,6 @@ All mods use English for their own interface and alerts. Names and messages supp
 
 | Mod | How to use it |
 |---|---|
-| Belt Height | **H** switches between **World height** and **Above ground**. **Page Up / Down** adjusts height. **Home** restores automatic routing. |
-| Build Grid | **Shift + G** toggles the 0.471 m grid. **G** controls the official grid. |
 | Manual Rock Bolts | Use **Z** with the Rock Drill to select **Rock bolts**. Hold left click to install or right click to remove. Both need compressed air. |
 | Advanced Machine Automation | Solo. Remove BrandjuhNL.RoadheaderOperator.dll first. Use O in the cab for the native operator. Adds experimental map-edge turns and safety checks. |
 | Rail Automation Plus | Solo. Remove the old Roadheader Operator DLL first. F9 toggles Bridge Conveyor rail extension. Uses the game's rail planner. |
@@ -76,7 +74,7 @@ For the TBM, enable rail mode and automatic track laying. For the Roadheader, co
 
 NPC Refuel automatically requests fuel at 12% for eligible NPC vehicles. With the official operator controlling the TBM, it also requests cooling water at 360 L or less. The service fills the water tank to 3,000 L after 30 game seconds. A full diesel tank means you pay only the $150 callout fee. Missing diesel costs an additional $2.60/L.
 
-Train Driver, Status Lights and Elevator Belt Fix work automatically.
+Train Driver and Elevator Belt Fix work automatically.
 
 ## Tablet Manager (Experimental)
 

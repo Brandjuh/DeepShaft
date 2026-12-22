@@ -2,10 +2,7 @@
 
 **Deep Shaft 0.5.0 upgrade:** Back up your save and close the game. In manager v1.4.1 or later, select **RoadheaderOperator** in the removed mods list and click **Remove**. With older managers, manually remove `BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll`. **Update all** only updates installed catalog mods. Install the replacements you need separately before loading your world. Keep Advanced Crew for extra crew and Advanced Grading for unfinished levelling jobs.
 
-• **Build Grid** – Shift + G toggles fine snapping. G controls the official grid.
-• **Belt Height** – Build conveyors at a fixed height or follow the terrain.
 • **Elevator Belt Fix** – Connect new belts to the top of a Bucket Elevator.
-• **Status Lights** – Spot idle, blocked or unpowered machines and belts at a glance.
 • **Advanced Machine Automation** – Solo. Remove BrandjuhNL.RoadheaderOperator.dll first. Use O in the cab for the native operator. Adds experimental map-edge turns and safety checks.
 • **Rail Automation Plus** – Solo. Remove the old Roadheader Operator DLL first. F9 toggles Bridge Conveyor rail extension. Uses the game's rail planner.
 • **Advanced Crew** – Solo. Remove the old Roadheader Operator DLL first. Crew capacity grows to 32. Areas up to 40,000 m² and galleries up to 600 m.
