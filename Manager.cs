@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 [assembly:System.Reflection.AssemblyCompany("BrandjuhNL")]
-[assembly:System.Reflection.AssemblyVersion("1.4.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.4.1.0")]
 namespace BrandjuhNL {
 class ReleaseNote {
     public string Number,Date,Summary;

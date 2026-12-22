@@ -4,4 +4,4 @@ Both Mod Manager and Classic now flag installed mods that have been removed from
 • Choose Keep or Remove for each file. Nothing is removed automatically.
 • Removed files go to BrandjuhNL-Backups. Modified or unknown builds require an extra confirmation.
 
-Close Deep Shaft before removing mods. Use Update & restart in your current manager to get v1.4.0.
+Close Deep Shaft before removing mods. Use Update & restart in your current manager to get v1.4.1.

@@ -3,13 +3,13 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 & python -B .github/check_packages.py
 if ($LASTEXITCODE) {throw 'Package validation failed'}
-$lines = foreach ($line in Get-Content mods.tsv) {
+$lines = foreach ($line in Get-Content mods.tsv -Encoding UTF8) {
     $id,$version,$title,$details = $line.Split([char]9)
     if ($id -cnotmatch '^[A-Za-z0-9]+$' -or !$title -or !$details -or !$version) {throw "Invalid entry $line"}
     $sha = (Get-FileHash "packages/BrandjuhNL.$id.dll" -Algorithm SHA256).Hash
     $line + [char]9 + $sha
 }
-$history = @(Get-Content versions.tsv)
+$history = @(Get-Content versions.tsv -Encoding UTF8)
 foreach ($line in $lines) {
     $id,$version,$title,$details,$sha = $line.Split([char]9)
     $key = "$id`t$version`t"

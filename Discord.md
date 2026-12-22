@@ -1,6 +1,6 @@
 **Deep Shaft mods for solo players**
 
-**Deep Shaft 0.5.0 upgrade:** Back up your save and close the game. In manager v1.4.0 or later, select **RoadheaderOperator** in the removed mods list and click **Remove**. With older managers, manually remove `BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll`. **Update all** only updates installed catalog mods. Install the replacements you need separately before loading your world. Keep Advanced Crew for extra crew and Advanced Grading for unfinished levelling jobs.
+**Deep Shaft 0.5.0 upgrade:** Back up your save and close the game. In manager v1.4.1 or later, select **RoadheaderOperator** in the removed mods list and click **Remove**. With older managers, manually remove `BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll`. **Update all** only updates installed catalog mods. Install the replacements you need separately before loading your world. Keep Advanced Crew for extra crew and Advanced Grading for unfinished levelling jobs.
 
 • **Build Grid** – Shift + G toggles fine snapping. G controls the official grid.
 • **Belt Height** – Build conveyors at a fixed height or follow the terrain.
