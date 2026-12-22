@@ -14,7 +14,7 @@ sealed class Installed {
     public Version Number;
     public byte[] Bytes;
 }
-sealed class ModUpdates {
+sealed partial class ModUpdates {
     readonly Library lib;
     readonly Dictionary<string,Version> known=new Dictionary<string,Version>();
     public readonly List<Installed> Pending=new List<Installed>();
@@ -25,9 +25,10 @@ sealed class ModUpdates {
         foreach(var line in text.TrimStart('\uFEFF').Split(new[]{'\n','\r'},StringSplitOptions.RemoveEmptyEntries)){
             var r=line.Split('\t');
             Version v;
-            if(r.Length!=3 || !Version.TryParse(r[1],out v) || r[2].Length!=64 || known.ContainsKey(r[0]+":"+r[2]))
+            if(r.Length!=3 || !System.Text.RegularExpressions.Regex.IsMatch(r[0],"^[A-Za-z0-9]{1,60}$") || !Version.TryParse(r[1],out v) || r[2].Length!=64 || known.ContainsKey(r[0]+":"+r[2]))
                 throw new IOException("Invalid mod version history.");
             known.Add(r[0]+":"+r[2],v);
+            published["BrandjuhNL."+r[0]+".dll"]=r[0];
         }
         foreach(var m in lib.Mods){
             Version v;
@@ -47,7 +48,7 @@ sealed class ModUpdates {
         Skipped.Add(m.Title+" - "+why);
     }
     public void Scan(){
-        Labels.Clear();Pending.Clear();Skipped.Clear();
+        Labels.Clear();Pending.Clear();Skipped.Clear();Retired.Clear();
         lib.Check();
         foreach(var m in lib.Mods){
             string state=lib.State(m);
@@ -70,7 +71,7 @@ sealed class ModUpdates {
             var name=Path.GetFileName(file);
             if(name.EndsWith(".disabled",StringComparison.OrdinalIgnoreCase))name=name.Substring(0,name.Length-9);
             if(name.EndsWith(".dll",StringComparison.OrdinalIgnoreCase) && !lib.Mods.Any(m=>String.Equals(m.FileName,name,StringComparison.OrdinalIgnoreCase)))
-                Skipped.Add(name+" - outside the catalog");
+                if(!RetiredFile(file,name))Skipped.Add(name+" - outside the catalog");
         }
     }
     public bool CanUpdate(Mod m){return Pending.Any(p=>p.Mod==m);}
@@ -142,6 +143,99 @@ sealed class ModUpdates {
             MessageBox.Show(owner,e.Message,owner.Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
             return "Update stopped.";
         }finally{owner.FormClosing-=guard;owner.Enabled=true;}
+    }
+}
+}
+
+namespace BrandjuhNL {
+sealed partial class ModUpdates {
+    readonly Dictionary<string,string> published=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+    public readonly List<Installed> Retired=new List<Installed>();
+    bool RetiredFile(string file,string name){
+        string id;
+        if(!lib.VerifiedChanges || !published.TryGetValue(name,out id))return false;
+        string hash;
+        try{hash=ReadHash(file);}
+        catch(IOException){return false;}
+        catch(UnauthorizedAccessException){return false;}
+        Version version;
+        known.TryGetValue(id+":"+hash,out version);
+        Retired.Add(new Installed{Mod=new Mod{Id=id,Title=id},Hash=hash,Path=file,Number=version,
+            State=file.EndsWith(".disabled",StringComparison.OrdinalIgnoreCase)?"Disabled":"Enabled"});
+        return true;
+    }
+    public void RemoveRetired(Installed row,bool allowModified,Action ensureClosed){
+        lib.Check();
+        ensureClosed();
+        if(!lib.VerifiedChanges || !Retired.Contains(row) || (row.Number==null&&!allowModified)
+            || lib.Mods.Any(m=>String.Equals(row.Mod.Id,m.Id,StringComparison.OrdinalIgnoreCase))
+            || !Library.PluginFiles(lib.Plugins).Contains(row.Path)
+            || ReadHash(row.Path)!=row.Hash)
+            throw new IOException("The file or catalog changed. Refresh and review the list again.");
+        var backup=Path.Combine(lib.Root,"BrandjuhNL-Backups",Guid.NewGuid().ToString("N")+"-"+Path.GetFileName(row.Path)+".bak");
+        Directory.CreateDirectory(Path.GetDirectoryName(backup));
+        File.Move(row.Path,backup);
+        row.Backup=backup;
+        Retired.Remove(row);
+    }
+    public int ReviewRetired(Form owner){
+        if(Retired.Count==0)return 0;
+        int removed=0;
+        using(var dialog=new Form()){
+            dialog.Text="Mods removed from the catalog";
+            dialog.StartPosition=FormStartPosition.CenterParent;
+            dialog.Font=new Font("Segoe UI",10);
+            dialog.ClientSize=new Size(780,400);
+            dialog.FormBorderStyle=FormBorderStyle.FixedDialog;
+            dialog.MinimizeBox=dialog.MaximizeBox=false;
+            dialog.BackColor=Color.FromArgb(25,33,43);
+            dialog.ForeColor=Color.WhiteSmoke;
+            var help=new Label{Text="These installed mods are no longer listed on GitHub. Select a file to keep it or move it to BrandjuhNL-Backups. Close Deep Shaft before removing files. Back up your saves first."};
+            help.SetBounds(18,15,744,58);
+            var view=new ListView{View=View.Details,FullRowSelect=true,MultiSelect=false,HideSelection=false,
+                BackColor=Color.FromArgb(34,44,55),ForeColor=Color.White};
+            view.SetBounds(18,78,744,194);
+            view.Columns.Add("Mod",300);view.Columns.Add("State",120);view.Columns.Add("Installed version",282);
+            foreach(var row in Retired){
+                var item=new ListViewItem(new[]{row.Mod.Id,row.State,row.Number==null?"Unknown or modified":"v"+row.Number});
+                item.Tag=row;
+                if(row.Number==null)item.ForeColor=Color.Orange;
+                view.Items.Add(item);
+            }
+            var detail=new TextBox{ReadOnly=true,BorderStyle=BorderStyle.None,BackColor=dialog.BackColor,ForeColor=Color.WhiteSmoke};
+            detail.SetBounds(18,285,744,34);
+            var keep=new Button{Text="Keep",BackColor=SystemColors.Control,ForeColor=Color.Black};
+            var remove=new Button{Text="Remove...",ForeColor=Color.Black,BackColor=Color.FromArgb(255,154,61)};
+            var close=new Button{Text="Keep remaining",DialogResult=DialogResult.Cancel,BackColor=SystemColors.Control,ForeColor=Color.Black};
+            keep.SetBounds(18,337,140,42);remove.SetBounds(171,337,155,42);close.SetBounds(577,337,185,42);
+            dialog.Controls.AddRange(new Control[]{help,view,detail,keep,remove,close});
+            dialog.CancelButton=close;
+            view.SelectedIndexChanged+=delegate{
+                bool selected=view.SelectedItems.Count==1;
+                keep.Enabled=remove.Enabled=selected;
+                detail.Text=selected?((Installed)view.SelectedItems[0].Tag).Path:"";
+            };
+            Action advance=delegate{
+                view.Items.Remove(view.SelectedItems[0]);
+                if(view.Items.Count==0)dialog.Close();
+                else view.Items[0].Selected=true;
+            };
+            keep.Click+=delegate{if(view.SelectedItems.Count==1)advance();};
+            remove.Click+=delegate{
+                if(view.SelectedItems.Count!=1)return;
+                var row=(Installed)view.SelectedItems[0].Tag;
+                if(MessageBox.Show(dialog,"Move this file to BrandjuhNL-Backups?\n\n"+row.Path,dialog.Text,
+                    MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+                if(row.Number==null && MessageBox.Show(dialog,
+                    "This file does not match an official release. It may contain local changes. Back it up and remove it anyway?\n\n"+row.Path,
+                    "Unknown or modified file",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+                try{RemoveRetired(row,row.Number==null,Library.Closed);removed++;advance();}
+                catch(Exception e){MessageBox.Show(dialog,e.Message,dialog.Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+            };
+            dialog.Shown+=delegate{view.Items[0].Selected=true;view.Focus();};
+            dialog.ShowDialog(owner);
+        }
+        return removed;
     }
 }
 }

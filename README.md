@@ -1,6 +1,6 @@
 # Deep Shaft Mod Manager
 
-**Deep Shaft 0.5.0 upgrade:** Back up your save and close the game. Manually remove `BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll` from the game folder. **Update all** only updates installed catalog mods. Install the replacements you need separately before loading your world. Keep Advanced Crew for extra crew and Advanced Grading for unfinished levelling jobs.
+**Deep Shaft 0.5.0 upgrade:** Back up your save and close the game. In manager v1.4.0 or later, select **RoadheaderOperator** in the removed mods list and click **Remove**. With older managers, manually remove `BepInEx/plugins/BrandjuhNL.RoadheaderOperator.dll`. **Update all** only updates installed catalog mods. Install the replacements you need separately before loading your world. Keep Advanced Crew for extra crew and Advanced Grading for unfinished levelling jobs.
 
 An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 
@@ -12,6 +12,14 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 2. Run **DeepShaftManager.exe** and select **DeepShaft.exe** in your Steam library.
 3. On a clean installation, click **Install BepInEx**. The manager downloads BepInEx 5.4.23.3 for Windows x64 from its official GitHub release. Existing loaders are left in place.
 4. Select a mod and click **Install**. Repeat for the mods you want. Launch the game normally through Steam.
+
+## Mods removed from the catalog
+
+Both managers check for retired mods at startup and when you click **Refresh**. If you still have one installed, a single window lists all affected files, including disabled copies in subfolders. Select a row to see its path.
+
+- **Keep** leaves that file alone. **Keep remaining** or closing the window leaves all remaining files alone. Kept files appear again on the next successful check.
+- **Remove** asks for confirmation and moves the file into **BrandjuhNL-Backups** in the game folder. Close the game first. An unknown or locally modified build requires a second confirmation.
+- Only filenames from this project's published version history qualify. A failed catalog check never triggers automatic removal. Back up your saves separately.
 
 ## Updating installed mods
 

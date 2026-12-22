@@ -66,6 +66,13 @@ public class Manager:Form {
     }
     library=updated;
     updates=scan;ScanUpdates();
+    if(updates.ReviewRetired(this)>0){
+     for(int i=list.Items.Count-1;i>=0;i--)
+      if(!File.Exists(((Mod)list.Items[i]).file))list.Items.RemoveAt(i);
+     save.Enabled=list.Items.Count>0;
+     ScanUpdates();
+     status.Text="Removed files are in BrandjuhNL-Backups.";
+    }
    }
   }catch(Exception){
    if(!IsDisposed && request==checkId)updateAll.Text="Check failed";

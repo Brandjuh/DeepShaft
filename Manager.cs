@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 [assembly:System.Reflection.AssemblyCompany("BrandjuhNL")]
-[assembly:System.Reflection.AssemblyVersion("1.3.1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.4.0.0")]
 namespace BrandjuhNL {
 class ReleaseNote {
     public string Number,Date,Summary;
@@ -28,6 +28,7 @@ class Library {
     public const string LoaderUrl="https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.3/BepInEx_win_x64_5.4.23.3.zip";
     const string LoaderHash="41A089E5B1B1F0713B331346BAF6677B1184C69EABEBF51101097954E854C749";
     public string Root;
+    public bool VerifiedChanges {get;private set;}
     public List<Mod> Mods=new List<Mod>();
     public string Plugins {get{return Path.Combine(Root,"BepInEx","plugins");}}
     public bool Loaded {get{return File.Exists(Path.Combine(Root,"BepInEx/core/BepInEx.dll")) && File.Exists(Path.Combine(Root,"winhttp.dll")) && File.Exists(Path.Combine(Root,"doorstop_config.ini"));}}
@@ -42,6 +43,7 @@ class Library {
         }
     }
     public void Parse(string text){
+        VerifiedChanges=false;
         var rows=new List<Mod>();
         foreach(string line in text.TrimStart('\uFEFF').Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)){
             string[] r=line.Split('\t');
@@ -53,6 +55,7 @@ class Library {
         Mods=rows;
     }
     public void ReadChanges(string text){
+        VerifiedChanges=false;
         var records=Mods.ToDictionary(m=>m.Id,m=>new List<ReleaseNote>());
         foreach(string line in text.TrimStart('\uFEFF').Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)){
             var r=line.Split('\t');
@@ -72,6 +75,7 @@ class Library {
             if(notes.Count==0 || notes[0].Number!=m.Version)throw new IOException("Changelog out of date for "+m.Title);
         }
         foreach(var m in Mods)m.History=records[m.Id];
+        VerifiedChanges=true;
     }
     static void CheckDir(string path){
         if(Directory.Exists(path) && (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)
@@ -200,7 +204,7 @@ class Manager : Form {
         ButtonAt("Select DeepShaft.exe",24,97,208,delegate{
             using(var d=new OpenFileDialog{Filter="Deep Shaft|DeepShaft.exe",Title="Select DeepShaft.exe"}){
                 if(d.ShowDialog()!=DialogResult.OK)return;
-                try{Choose(Path.GetDirectoryName(d.FileName));Directory.CreateDirectory(Path.GetDirectoryName(config));File.WriteAllText(config,lib.Root);}
+                try{Choose(Path.GetDirectoryName(d.FileName));Directory.CreateDirectory(Path.GetDirectoryName(config));File.WriteAllText(config,lib.Root);ReviewRemoved();}
                 catch(Exception e){Error(e);}
             }
         });
@@ -309,6 +313,12 @@ class Manager : Form {
             dialog.ShowDialog(owner);
         }
     }
+    void ReviewRemoved(){
+        if(valid && updates!=null && updates.ReviewRetired(this)>0){
+            ShowMods(Selected);
+            status.Text="Removed files are in BrandjuhNL-Backups.";
+        }
+    }
     async void Reload(){
         var selected=Selected;
         Enabled=false;status.Text="Checking GitHub...";
@@ -327,6 +337,7 @@ class Manager : Form {
             }
             ShowMods(selected==null?null:lib.Mods.Find(m=>m.Id==selected.Id));
             if(updates==null)status.Text="Could not check installed versions. Try Refresh later.";
+            else {Enabled=true;ReviewRemoved();}
         }catch(Exception e){Error(e);Actions();}
         finally{Enabled=true;}
     }

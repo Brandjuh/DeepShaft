@@ -1,7 +1,7 @@
-Both editions of the mod manager now use English for buttons, update notices and status messages.
+Both Mod Manager and Classic now flag installed mods that have been removed from the catalog, including Huge and Roadheader Operator.
 
-• The standard manager lets you browse and install mods individually.
-• Classic keeps **Enable all** and **Disable all** for existing installations.
-• New manager releases and mod updates can now be announced in Discord.
+• At startup or after Refresh, review enabled and disabled files in one window.
+• Choose Keep or Remove for each file. Nothing is removed automatically.
+• Removed files go to BrandjuhNL-Backups. Modified or unknown builds require an extra confirmation.
 
-If you're on v1.2.0 or later, use the update button in your manager. Your mods and saves stay in place.
+Close Deep Shaft before removing mods. Use Update & restart in your current manager to get v1.4.0.

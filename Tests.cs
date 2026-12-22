@@ -5,6 +5,47 @@ using System.Diagnostics;
 using System.Reflection;
 namespace BrandjuhNL {
 class Tests {
+    static void CheckRetired(Library installed){
+        var l=new Library{Root=installed.Root};
+        var bytes=new byte[]{3,7,5};
+        var sha=Library.Hash(bytes);
+        string current="Live\t1.0.0\tActive\tDetails\t"+sha;
+        string changes="Live\t1.0.0\t2026-01-01\tActive";
+        string history="Live\t1.0.0\t"+sha+"\nGone\t1.0.0\t"+sha+"\nEditedGone\t1.0.0\t"+sha;
+        l.Parse(current);
+        var scan=new ModUpdates(l,history);
+        var sub=Directory.CreateDirectory(Path.Combine(l.Plugins,"retired")).FullName;
+        var active=Path.Combine(sub,"BrandjuhNL.Gone.dll");
+        var disabled=active+".disabled";
+        var edited=Path.Combine(sub,"BrandjuhNL.EditedGone.dll");
+        var unrelated=Path.Combine(sub,"BrandjuhNL.Unpublished.dll");
+        foreach(var f in new[]{active,disabled,unrelated})File.WriteAllBytes(f,bytes);
+        File.WriteAllText(edited,"local");
+        scan.Scan();Check(scan.Retired.Count==0);
+        Reject(()=>l.ReadChanges(changes+"\nGone\t1.0.0\t2026-01-01\tMissing"));
+        scan.Scan();Check(scan.Retired.Count==0);
+        l.ReadChanges(changes);
+        scan.Scan();Check(scan.Retired.Count==3);
+        var a=scan.Retired.Find(x=>x.Path==active);
+        var b=scan.Retired.Find(x=>x.Path==disabled);
+        var c=scan.Retired.Find(x=>x.Path==edited);
+        Check(a.Number!=null && b.State=="Disabled" && c.Number==null);
+        Reject(()=>scan.RemoveRetired(a,false,()=>{throw new IOException("Game open");}));
+        Reject(()=>scan.RemoveRetired(c,false,()=>{}));
+        Check(File.Exists(active)&&File.Exists(edited));
+        File.WriteAllText(active,"changed");
+        Reject(()=>scan.RemoveRetired(a,true,()=>{}));
+        scan.RemoveRetired(b,false,()=>{});
+        Check(!File.Exists(disabled)&&Library.Hash(File.ReadAllBytes(b.Backup))==sha);
+        scan.RemoveRetired(c,true,()=>{});
+        Check(!File.Exists(edited)&&File.ReadAllText(c.Backup)=="local");
+        scan.Scan();Check(scan.Retired.Count==1&&File.Exists(active)&&File.Exists(unrelated));
+        l.Parse(current+"\nGone\t1.0.0\tBack\tRestored\t"+sha);
+        l.ReadChanges(changes+"\nGone\t1.0.0\t2026-01-01\tBack");
+        Reject(()=>scan.RemoveRetired(scan.Retired[0],true,()=>{}));
+        scan.Scan();Check(scan.Retired.Count==0);
+        Console.WriteLine("Passed retired mod detection, keep, disabled files, confirmations, revalidation and backups.");
+    }
     static void CheckBatch(Library l,bool live){
         var history=live?System.Text.Encoding.UTF8.GetString(Library.Fetch(Library.Base+"versions.tsv")):File.ReadAllText("versions.tsv");
         var catalog=new ModUpdates(l,history);
@@ -141,6 +182,7 @@ class Tests {
             Check(File.ReadAllText(other)=="unchanged");
             Check(Directory.GetFiles(Path.Combine(dir,"BrandjuhNL-Backups")).Length==l.Mods.Count*2);
             CheckBatch(l,live);
+            CheckRetired(l);
             Console.WriteLine("Passed loader, validation, backups and complete lifecycle for "+l.Mods.Count+" mods.");
         }finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
     }
