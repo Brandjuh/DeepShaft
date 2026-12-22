@@ -113,13 +113,13 @@ sealed partial class ModUpdates {
             throw;
         }
     }
-    public static void ResetButtons(Button all,Button skipped,bool classic){
+    public static void ResetButtons(Button all,Button skipped){
         all.Enabled=skipped.Enabled=false;
         all.Text="Update all";
         skipped.Text="Skipped";
     }
-    public void Buttons(Button all,Button skipped,bool classic){
-        ResetButtons(all,skipped,classic);
+    public void Buttons(Button all,Button skipped){
+        ResetButtons(all,skipped);
         all.Text+=" ("+Pending.Count+")";
         skipped.Text+=" ("+Skipped.Count+")";
         skipped.Enabled=Skipped.Count>0;
@@ -130,7 +130,7 @@ sealed partial class ModUpdates {
     public void Report(Form owner){
         MessageBox.Show(owner,String.Join("\n",Skipped),"Skipped mods",MessageBoxButtons.OK,MessageBoxIcon.Information);
     }
-    public async Task<string> Run(Form owner,Label status,bool classic,Mod only=null){
+    public async Task<string> Run(Form owner,Label status,Mod only=null){
         int count=only==null?Pending.Count:1;
         owner.Enabled=false;
         FormClosingEventHandler guard=delegate(object s,FormClosingEventArgs e){if(e.CloseReason==CloseReason.UserClosing)e.Cancel=true;};

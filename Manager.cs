@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 [assembly:System.Reflection.AssemblyCompany("BrandjuhNL")]
-[assembly:System.Reflection.AssemblyVersion("1.4.1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.5.0.0")]
 namespace BrandjuhNL {
 class ReleaseNote {
     public string Number,Date,Summary;
@@ -139,6 +139,55 @@ class Library {
         if(files.Length==0)return "Not installed";
         return files[0].EndsWith(".disabled",StringComparison.OrdinalIgnoreCase)?"Disabled":"Enabled";
     }
+    public sealed class SwitchPlan {
+        public readonly Dictionary<string,string> Moves=new Dictionary<string,string>();
+        public readonly List<string> Skipped=new List<string>();
+        public readonly List<string> Different=new List<string>();
+        internal readonly Dictionary<string,string> Hashes=new Dictionary<string,string>();
+    }
+    public SwitchPlan PlanSwitch(bool enable){
+        Check();
+        if(enable&&!Loaded)throw new IOException("Install BepInEx before enabling mods.");
+        var plan=new SwitchPlan();
+        foreach(var m in Mods){
+            var files=Copies(m).Take(2).ToArray();
+            if(files.Length==0)continue;
+            var file=files[0];
+            if(files.Length!=1 || (File.GetAttributes(file)&FileAttributes.ReparsePoint)!=0){
+                plan.Skipped.Add(m.Title);continue;
+            }
+            if(file.EndsWith(".disabled",StringComparison.OrdinalIgnoreCase)!=enable)continue;
+            var target=enable?file.Substring(0,file.Length-9):file+".disabled";
+            var hash=Hash(File.ReadAllBytes(file));
+            if(enable && hash!=m.Sha)plan.Different.Add(m.Title);
+            plan.Moves.Add(file,target);
+            plan.Hashes.Add(file,hash);
+        }
+        return plan;
+    }
+    public void SwitchAll(bool enable,SwitchPlan expected,Action checkClosed,Action<string,string> rename){
+        checkClosed();
+        var plan=PlanSwitch(enable);
+        if(plan.Moves.Count!=expected.Moves.Count || plan.Moves.Any(p=>
+            !expected.Moves.ContainsKey(p.Key)||expected.Moves[p.Key]!=p.Value||
+            expected.Hashes[p.Key]!=plan.Hashes[p.Key]||Directory.Exists(p.Value)||File.Exists(p.Value)))
+            throw new IOException("Files changed. Refresh and retry.");
+        var done=new Stack<KeyValuePair<string,string>>();
+        try{
+            foreach(var pair in plan.Moves){
+                rename(pair.Key,pair.Value);
+                done.Push(pair);
+            }
+        }catch(Exception e){
+            var failed=new List<string>();
+            foreach(var pair in done){
+                try{File.Move(pair.Value,pair.Key);}
+                catch(Exception){failed.Add(pair.Value);}
+            }
+            if(failed.Count>0)throw new IOException("Could not restore: "+String.Join(", ",failed),e);
+            throw;
+        }
+    }
     public bool Current(Mod m){
         string p=On(m);
         if(!File.Exists(p))p+=".disabled";
@@ -177,7 +226,7 @@ class Manager : Form {
     Label folder=new Label(),status=new Label(),details=new Label();
     ListView list=new ListView();
     Button install,toggle,remove,loader,history;
-    Button updateAll,skipped;
+    Button updateAll,skipped,enableAll,disableAll;
     ModUpdates updates;
     Label latest=new Label();
     bool valid;
@@ -211,10 +260,13 @@ class Manager : Form {
         loader=ButtonAt("Install BepInEx",244,97,205,delegate{Change("Loader");});
         updateAll=ButtonAt("Update all",461,97,144,delegate{UpdateMods(null);});
         skipped=ButtonAt("Skipped",498,558,149,delegate{if(updates!=null)updates.Report(this);});
-        ModUpdates.ResetButtons(updateAll,skipped,false);
+        ModUpdates.ResetButtons(updateAll,skipped);
         var update=ButtonAt("Check manager",615,97,212,delegate{});
-        new Updater(this,update,false,null);
-        Put(list,24,151,803,327,"");
+        new Updater(this,update);
+        enableAll=ButtonAt("Enable all",24,145,151,delegate{Bulk(true);});
+        disableAll=ButtonAt("Disable all",185,145,151,delegate{Bulk(false);});
+        Put(new Label(),350,151,475,28,"Applies to installed catalog mods only.").ForeColor=Color.Silver;
+        Put(list,24,193,803,285,"");
         list.View=View.Details;list.FullRowSelect=true;list.MultiSelect=false;list.HideSelection=false;
         list.BackColor=Color.FromArgb(30,40,52);list.ForeColor=ForeColor;list.BorderStyle=BorderStyle.None;
         list.Columns.Add("MOD",265);list.Columns.Add("VERSION",120);list.Columns.Add("STATE",160);list.Columns.Add("PACKAGE",225);
@@ -244,10 +296,10 @@ class Manager : Form {
     }
     void Error(Exception e){status.Text=e.Message;}
     void ShowMods(Mod focus){
-        ModUpdates.ResetButtons(updateAll,skipped,false);
+        ModUpdates.ResetButtons(updateAll,skipped);
         if(valid && updates!=null){
             updates.Scan();
-            updates.Buttons(updateAll,skipped,false);
+            updates.Buttons(updateAll,skipped);
         }
         list.Items.Clear();
         foreach(var m in lib.Mods){
@@ -264,6 +316,8 @@ class Manager : Form {
         Actions();
     }
     void Actions(){
+        enableAll.Enabled=valid && lib.Loaded && list.Items.Cast<ListViewItem>().Any(i=>i.SubItems[2].Text=="Disabled");
+        disableAll.Enabled=valid && list.Items.Cast<ListViewItem>().Any(i=>i.SubItems[2].Text=="Enabled");
         loader.Enabled=valid&&!lib.Loaded;
         loader.Text=valid&&lib.Loaded?"BepInEx detected":"Install BepInEx";
         var m=Selected;
@@ -280,7 +334,7 @@ class Manager : Form {
     async void UpdateMods(Mod only){
         if(updates==null)return;
         var focus=Selected;
-        status.Text=await updates.Run(this,status,false,only);
+        status.Text=await updates.Run(this,status,only);
         try{ShowMods(focus);}catch(Exception e){Error(e);}
     }
     internal static void ShowHistory(Form owner,Mod m){
@@ -313,6 +367,26 @@ class Manager : Form {
             dialog.ShowDialog(owner);
         }
     }
+    void Bulk(bool enable){
+        var focus=Selected;
+        try{
+            Library.Closed();
+            var plan=lib.PlanSwitch(enable);
+            var verb=enable?"Enable":"Disable";
+            string skippedInfo=plan.Skipped.Count==0?"":"\n\nSkipped duplicate or linked files: "+String.Join(", ",plan.Skipped);
+            if(plan.Moves.Count==0){
+                MessageBox.Show(this,"No eligible changes."+skippedInfo,Text);
+                return;
+            }
+            string prompt=verb+" "+plan.Moves.Count+" installed catalog mod(s)? Other files will stay unchanged."+skippedInfo;
+            if(plan.Different.Count>0)prompt+="\n\nThese files differ from the current release. Only enable them if you trust them: "+String.Join(", ",plan.Different);
+            if(MessageBox.Show(this,prompt,verb+" all",MessageBoxButtons.YesNo,MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+            lib.SwitchAll(enable,plan,Library.Closed,File.Move);
+            status.Text=(enable?"Enabled ":"Disabled ")+plan.Moves.Count+" mod(s). Skipped conflicts: "+plan.Skipped.Count+".";
+        }catch(Exception e){Error(e);}
+        finally{try{ShowMods(focus);}catch(Exception e){Error(e);}}
+    }
     void ReviewRemoved(){
         if(valid && updates!=null && updates.ReviewRetired(this)>0){
             ShowMods(Selected);
@@ -323,7 +397,7 @@ class Manager : Form {
         var selected=Selected;
         Enabled=false;status.Text="Checking GitHub...";
         updates=null;
-        ModUpdates.ResetButtons(updateAll,skipped,false);
+        ModUpdates.ResetButtons(updateAll,skipped);
         try{
             byte[] data=await Task.Run(()=>Library.Fetch(Library.Base+"catalog.tsv"));
             lib.Parse(Encoding.UTF8.GetString(data));

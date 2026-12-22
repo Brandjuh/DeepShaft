@@ -88,21 +88,43 @@ class Tests {
         Check(fixture.State(fixture.Mods[3])=="Not installed");
         Check(!fixture.Current(fixture.Mods[5]) && fixture.State(fixture.Mods[6])=="Conflict");
         Check(Directory.GetFiles(Path.Combine(l.Root,"BrandjuhNL-Backups")).Length==l.Mods.Count*2+2);
+        var offPlan=fixture.PlanSwitch(false);
+        Check(offPlan.Moves.Count==4 && offPlan.Skipped.Count==1);
+        Reject(()=>fixture.SwitchAll(false,offPlan,()=>{throw new IOException("Running");},File.Move));
+        int moved=0;
+        Reject(()=>fixture.SwitchAll(false,offPlan,()=>{},(src,dst)=>{
+            if(++moved==3)throw new IOException("Simulated lock");
+            File.Move(src,dst);
+        }));
+        Check(moved==3);
+        foreach(var file in offPlan.Moves.Keys)Check(File.Exists(file));
+        fixture.SwitchAll(false,offPlan,()=>{},File.Move);
+        Check(fixture.PlanSwitch(false).Moves.Count==0);
+        var onPlan=fixture.PlanSwitch(true);
+        Check(onPlan.Moves.Count==5 && onPlan.Different.Count==2 && onPlan.Moves.ContainsKey(nested));
+        File.WriteAllBytes(nested,old);
+        Reject(()=>fixture.SwitchAll(true,onPlan,()=>{},File.Move));
+        File.WriteAllBytes(nested,fresh);
+        fixture.SwitchAll(true,onPlan,()=>{},File.Move);
+        Check(fixture.PlanSwitch(true).Moves.Count==0);
+        Check(fixture.State(fixture.Mods[3])=="Not installed" && fixture.State(fixture.Mods[6])=="Conflict");
+        Check(File.Exists(Path.Combine(sub,second.FileName)) && File.Exists(Path.Combine(l.Plugins,"Other.dll")));
+        Console.WriteLine("Passed bulk switches, conflicts, nested mods, file changes and rollback.");
         Console.WriteLine("Passed update batch, disabled state, skips, file changes and rollback.");
     }
     static void Check(bool ok,[System.Runtime.CompilerServices.CallerLineNumber] int line=0){if(!ok)throw new Exception("Test failure on line "+line);}
     static void Reject(Action a){try{a();}catch(IOException){return;}throw new Exception("Unexpected success");}
     static void Invalid(Action a){try{a();}catch(InvalidDataException){return;}throw new Exception("Accepted invalid update");}
-    static void TestUpdate(string dir,bool classic){
+    static void TestUpdate(string dir){
         string manifest=File.ReadAllText("manager-update.txt");
-        var pkg=UpdatePackage.Parse(manifest,classic);
+        var pkg=UpdatePackage.Parse(manifest);
         var zip=File.ReadAllBytes(pkg.Archive);
         var data=File.ReadAllBytes(pkg.Executable);
         Check(pkg.Target==Assembly.GetExecutingAssembly().GetName().Version);
         Check(Library.Hash(pkg.Validate(zip))==Library.Hash(data));
         Invalid(()=>pkg.Validate(new byte[1]));
-        Invalid(()=>pkg.Validate(File.ReadAllBytes(UpdatePackage.Parse(manifest,!classic).Archive)));
-        Invalid(()=>UpdatePackage.Parse(manifest.Replace(pkg.Tag,"v1.2.0-beta"),classic));
+        Invalid(()=>UpdatePackage.Parse(manifest.TrimEnd()+"\nextra"));
+        Invalid(()=>UpdatePackage.Parse(manifest.Replace(pkg.Tag,"v1.2.0-beta")));
         string path=Path.Combine(dir,pkg.Executable);
         File.WriteAllText(path,"previous");
         pkg.Target=new Version(0,0,0,0);
@@ -111,7 +133,7 @@ class Tests {
         Reject(()=>pkg.Install(zip,path,x=>{throw new IOException("Startup failed");}));
         Check(File.ReadAllText(path)=="previous");
         File.Copy(Assembly.GetExecutingAssembly().Location,path,true);
-        using(var p=Process.Start(new ProcessStartInfo(path,classic?"--swap-classic":"--swap-public"){UseShellExecute=false})){
+        using(var p=Process.Start(new ProcessStartInfo(path,"--swap-public"){UseShellExecute=false})){
             Check(p.WaitForExit(20000) && p.ExitCode==0);
         }
         Check(Library.Hash(File.ReadAllBytes(path))==Library.Hash(data));
@@ -119,8 +141,8 @@ class Tests {
     }
     public static void Main(string[] args){
         ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
-        if(args.Length==1 && (args[0]=="--swap-classic" || args[0]=="--swap-public")){
-            var pkg=UpdatePackage.Parse(File.ReadAllText("manager-update.txt"),args[0]=="--swap-classic");
+        if(args.Length==1 && args[0]=="--swap-public"){
+            var pkg=UpdatePackage.Parse(File.ReadAllText("manager-update.txt"));
             string path=Assembly.GetExecutingAssembly().Location;
             Check(Path.GetFileName(path)==pkg.Executable);
             pkg.Install(File.ReadAllBytes(pkg.Archive),path,x=>Check(AssemblyName.GetAssemblyName(x).Version==pkg.Target));
@@ -130,8 +152,7 @@ class Tests {
         var l=new Library{Root=dir};
         try{
             Directory.CreateDirectory(Path.Combine(dir,"DeepShaft_Data/Managed"));
-            TestUpdate(dir,false);
-            TestUpdate(dir,true);
+            TestUpdate(dir);
             File.WriteAllText(Path.Combine(dir,"DeepShaft.exe"),"test");
             File.WriteAllText(Path.Combine(dir,"DeepShaft_Data/Managed/DeepShaft.Runtime.dll"),"test");
             byte[] zip=args.Length==0?Library.Fetch(Library.LoaderUrl):File.ReadAllBytes(args[0]);
@@ -141,8 +162,8 @@ class Tests {
             bool live=args.Length>1;
             if(live){
                 string text=System.Text.Encoding.ASCII.GetString(UpdatePackage.Download(UpdatePackage.Manifest,512));
-                foreach(bool classic in new[]{false,true}){
-                    var pkg=UpdatePackage.Parse(text,classic);
+                {
+                    var pkg=UpdatePackage.Parse(text);
                     Check(pkg.Target==Assembly.GetExecutingAssembly().GetName().Version);
                     var downloaded=pkg.Validate(UpdatePackage.Download(pkg.Url,16777216));
                     var target=Path.Combine(dir,pkg.Executable);

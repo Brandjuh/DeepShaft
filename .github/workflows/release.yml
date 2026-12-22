@@ -25,7 +25,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$env:GITHUB_REF_NAME" DeepShaft-Mod-Manager.zip DeepShaft-Classic.zip manager-update.txt SHA256.txt --verify-tag --title "Deep Shaft Mod Manager $env:GITHUB_REF_NAME" --notes-file Release.md
+          gh release create "$env:GITHUB_REF_NAME" DeepShaft-Mod-Manager.zip manager-update.txt SHA256.txt --verify-tag --title "Deep Shaft Mod Manager $env:GITHUB_REF_NAME" --notes-file Release.md
       - name: Announce published manager on Discord
         if: startsWith(github.ref, 'refs/tags/v')
         env:

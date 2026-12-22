@@ -17,7 +17,7 @@ internal sealed class UpdatePackage {
     public string Tag,Hash,Archive,Executable;
     public Version Target;
     public string Url {get{return Releases+"download/"+Tag+"/"+Archive;}}
-    public static UpdatePackage Parse(string text,bool classic){
+    public static UpdatePackage Parse(string text){
         var rows=text.TrimStart('\uFEFF').Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries);
         Version v;
         if(rows.Length!=3 || !Regex.IsMatch(rows[0],@"^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
@@ -25,9 +25,9 @@ internal sealed class UpdatePackage {
            || !Regex.IsMatch(rows[1],"^[0-9A-F]{64}$") || !Regex.IsMatch(rows[2],"^[0-9A-F]{64}$"))
             throw new InvalidDataException("Invalid manager release information.");
         return new UpdatePackage {
-            Target=v,Tag=rows[0],Hash=rows[classic?2:1],
-            Archive=classic?"DeepShaft-Classic.zip":"DeepShaft-Mod-Manager.zip",
-            Executable=classic?"BrandjuhNL.ModLoader.exe":"DeepShaftManager.exe"
+            Target=v,Tag=rows[0],Hash=rows[1],
+            Archive="DeepShaft-Mod-Manager.zip",
+            Executable="DeepShaftManager.exe"
         };
     }
     public static byte[] Download(string url,int max){
@@ -83,13 +83,11 @@ internal sealed class UpdatePackage {
 internal sealed class Updater {
     readonly Form owner;
     readonly Button button;
-    readonly bool classic;
-    readonly Func<bool> pending;
     readonly Version current=Assembly.GetExecutingAssembly().GetName().Version;
     UpdatePackage available;
     bool busy;
-    public Updater(Form form,Button control,bool local,Func<bool> unsaved){
-        owner=form;button=control;classic=local;pending=unsaved;
+    public Updater(Form form,Button control){
+        owner=form;button=control;
         owner.Text+="   /   v"+current.ToString(3);
         button.Text="Check manager";
         owner.Shown+=delegate{Check(false);};
@@ -103,7 +101,7 @@ internal sealed class Updater {
         button.Text="Checking...";
         try{
             var pkg=await Task.Run(()=>UpdatePackage.Parse(Encoding.ASCII.GetString(
-                UpdatePackage.Download(UpdatePackage.Manifest,512)),classic));
+                UpdatePackage.Download(UpdatePackage.Manifest,512))));
             if(owner.IsDisposed)return;
             if(pkg.Target>current){
                 available=pkg;
@@ -119,10 +117,6 @@ internal sealed class Updater {
     }
     async void Install(){
         if(busy || available==null)return;
-        if(pending!=null && pending()){
-            MessageBox.Show(owner,"Save your mod selection first or click Refresh to discard it.",owner.Text);
-            return;
-        }
         busy=true;
         string label=button.Text;
         button.Text="Updating...";

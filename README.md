@@ -15,7 +15,7 @@ An unofficial Windows mod manager for solo Deep Shaft players, by BrandjuhNL.
 
 ## Mods removed from the catalog
 
-Both managers check for retired mods at startup and when you click **Refresh**. If you still have one installed, a single window lists all affected files, including disabled copies in subfolders. Select a row to see its path.
+The manager checks for retired mods at startup and when you click **Refresh**. If you still have one installed, a single window lists all affected files, including disabled copies in subfolders. Select a row to see its path.
 
 - **Keep** leaves that file alone. **Keep remaining** or closing the window leaves all remaining files alone. Kept files appear again on the next successful check.
 - **Remove** asks for confirmation and moves the file into **BrandjuhNL-Backups** in the game folder. Close the game first. An unknown or locally modified build requires a second confirmation.
@@ -31,11 +31,11 @@ All downloads are verified before any replacement. Previous files are backed up 
 
 ## Updating the manager
 
-If you're on 1.1.0 or earlier, download and extract 1.2.0 or later once. Keep the executable in a writable folder. Starting with 1.2.0, the manager checks the latest stable GitHub release on startup. Click **Update & restart** to download the matching edition, verify the ZIP checksum and executable version, and restart. You can also click the version button to check again.
+If you're on 1.1.0 or earlier, download and extract 1.2.0 or later once. Keep the executable in a writable folder. Starting with 1.2.0, the manager checks the latest stable GitHub release on startup. Click **Update & restart** to download the latest manager, verify the ZIP checksum and executable version, and restart. You can also click the version button to check again.
 
 The update replaces only the running manager. Your mods, settings and saves stay in place. The previous executable is kept alongside it with a unique `.previous` suffix. If the new program fails to launch immediately, the manager tries to restore the previous version. To roll back manually, close the manager, move the new file aside and rename the backup to the original filename.
 
-**Classic edition** is the optional bulk enable/disable tool for existing installations. Place BrandjuhNL.ModLoader.exe next to DeepShaft.exe. Save pending changes before clicking **Update & restart**. Both editions stay on their own update channel.
+**Enable all** and **Disable all** switch installed catalog mods together after confirmation. Close the game first. Missing mods are never installed. Unlisted mods, duplicate copies and linked files stay untouched. Review the warning before enabling files that differ from the current release.
 
 ## What's changed in each mod?
 

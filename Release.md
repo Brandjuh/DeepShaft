@@ -1,7 +1,7 @@
-Both Mod Manager and Classic now flag installed mods that have been removed from the catalog, including Huge and Roadheader Operator.
+Deep Shaft Mod Manager is now the only supported manager.
 
-• At startup or after Refresh, review enabled and disabled files in one window.
-• Choose Keep or Remove for each file. Nothing is removed automatically.
-• Removed files go to BrandjuhNL-Backups. Modified or unknown builds require an extra confirmation.
+• Enable all and Disable all switch installed catalog mods together. Review the changes before confirming.
+• Missing mods stay uninstalled. Unlisted files, links and duplicates stay untouched.
+• If a file differs from the current release, the manager warns you before enabling it.
 
-Close Deep Shaft before removing mods. Use Update & restart in your current manager to get v1.4.1.
+Close Deep Shaft first. Existing Deep Shaft Mod Manager users can use Update & restart. If you used the old standalone loader, download the manager ZIP, extract it, run DeepShaftManager.exe and select DeepShaft.exe. You can remove the old loader without deleting your mods.
